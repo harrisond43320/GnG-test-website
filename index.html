@@ -72,7 +72,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="G'N'G" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />  <script>/* 2026-11-10: preload the hero that shows now (fall still through Nov 30; the mower photo from Dec 1, same date as the swap in the hero) */document.write(new Date() >= new Date(2026, 11, 1) || /[?&]dec=1/.test(location.search) ? '<link rel="preload" as="image" media="(max-width: 767px)" href="img/home-tall-still.jpg" imagesrcset="img/ph/home-tall-still.jpg 540w, img/home-tall-still.jpg 720w" imagesizes="100vw" fetchpriority="high" /><link rel="preload" as="image" media="(min-width: 768px)" href="img/gbp-mower-stripes.jpg" imagesrcset="img/ph/gbp-mower-stripes.jpg 576w, img/sm/gbp-mower-stripes.jpg 900w, img/md/gbp-mower-stripes.jpg 1200w, img/gbp-mower-stripes.jpg 1600w" imagesizes="(max-width: 767px) 75vw, 100vw" fetchpriority="high" />' : '<link rel="preload" as="image" media="(max-width: 767px)" href="img/home-leaf-tall-still.jpg" imagesrcset="img/ph/home-leaf-tall-still.jpg 540w, img/home-leaf-tall-still.jpg 720w" imagesizes="100vw" fetchpriority="high" /><link rel="preload" as="image" media="(min-width: 768px)" href="img/home-leaf-wide-still.jpg" imagesrcset="img/xs/home-leaf-wide-still.jpg 600w, img/sm/home-leaf-wide-still.jpg 900w, img/md/home-leaf-wide-still.jpg 1200w, img/home-leaf-wide-still.jpg 1280w" imagesizes="(max-width: 767px) 75vw, 100vw" fetchpriority="high" />');</script>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />  <!-- 2026-12-02: Dec 1 has passed, so the mower photo is preloaded straight. The date switch made phones fetch the header photo twice. --><link rel="preload" as="image" media="(max-width: 767px)" href="img/home-tall-still.jpg" imagesrcset="img/ph/home-tall-still.jpg 540w, img/home-tall-still.jpg 720w" imagesizes="100vw" fetchpriority="high" /><link rel="preload" as="image" media="(min-width: 768px)" href="img/gbp-mower-stripes.jpg" imagesrcset="img/ph/gbp-mower-stripes.jpg 576w, img/sm/gbp-mower-stripes.jpg 900w, img/md/gbp-mower-stripes.jpg 1200w, img/gbp-mower-stripes.jpg 1600w" imagesizes="(max-width: 767px) 75vw, 100vw" fetchpriority="high" />
   
   
   <link rel="preload" href="fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -1511,6 +1511,39 @@
     .rv-three { display: grid; gap: var(--s6); margin-top: var(--s8); }
     @media (min-width: 900px) { .rv-three { grid-template-columns: repeat(3, 1fr); gap: var(--s8); } }
     @media (max-width: 767px) { .rv-sum { gap: var(--s4); padding: var(--s4); box-shadow: 5px 5px 0 var(--ink); } .rv-score b { font-size: 44px; } .rv-three { gap: var(--s4); } .rv-three .gshot { padding: var(--s4); } }
+    /* 2026-12-02 VIDEO REVIEWS (Harrison: "show it on the page right by the review section, both... next to each other... that same setup").
+       Two customer videos built like the Google review cards: white card, ink frame, hard shadow, a slight tilt that straightens on hover and while playing.
+       The video file only loads on a tap (no cost to page speed). Captions are burned into the videos. Phones: still side by side, the video opens full screen. */
+    .rv-vids { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: var(--s8); margin-top: var(--s12); }
+    .vrev { --tilt: -1.5deg; margin: 0; padding: var(--s4); background: #fff; color: #202124; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 7px 7px 0 var(--ink); transform: rotate(var(--tilt)); transition: transform .5s var(--spring); }
+    .vrev:nth-child(even) { --tilt: 1.5deg; }
+    .vrev.reveal { transform: translateY(16px) rotate(var(--tilt)); transition: opacity .5s var(--ease-out), transform .6s var(--spring); }
+    .vrev.reveal.in { transform: rotate(var(--tilt)); }
+    .vrev.reveal.in:hover, .vrev.reveal.in.playing { transform: rotate(0); }
+    .vrev figcaption { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
+    .vrev .av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: #fff; font-weight: 700; font-size: 18px; }
+    .vrev .who { display: grid; min-width: 0; line-height: 1.25; }
+    .vrev .who b { font-size: 16px; font-weight: 700; }
+    .vrev .who span { font-size: 14px; color: #5f6368; }
+    .vrev-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: var(--pine); }
+    .vrev-frame img, .vrev-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vrev-len { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(20,28,23,.8); color: #fff; font-size: 14px; font-weight: 700; }
+    .vrev .vid-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--lime); color: var(--pine); border: 3px solid var(--pine); box-shadow: 4px 5px 0 var(--pine); transition: transform .4s var(--spring), box-shadow .2s var(--ease-out); }
+    .vrev .vid-play svg { margin-left: 5px; }
+    .vrev .vid-play:hover { transform: scale(1.07) rotate(-3deg); }
+    .vrev .vid-play:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--pine); }
+    .vrev .vid-play:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+    .rv-vids + .rv-three { margin-top: var(--s12); }
+    @media (max-width: 767px) {
+      .rv-vids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s8); }
+      .vrev { --tilt: -1deg; padding: var(--s2); box-shadow: 5px 5px 0 var(--ink); }
+      .vrev:nth-child(even) { --tilt: 1deg; }
+      .vrev figcaption { margin: 4px 4px var(--s2); }
+      .vrev .av { display: none; }
+      .vrev .vid-play { width: 60px; height: 60px; }
+      .rv-vids + .rv-three { margin-top: var(--s8); }
+    }
+    @media (prefers-reduced-motion: reduce) { .vrev, .vrev.reveal, .vrev.reveal.in { transform: none; transition: none; } }
     /* FIVE BEFORE WE DRIVE off the dark block: white ground, pine words, the five checks as one short row of tags. */
     .promise { padding: var(--s16) 0; background: #fff; color: var(--pine); border-top: 1px solid var(--line-light); }
     .promise .eyebrow { color: var(--forest); }
@@ -1634,6 +1667,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="sub" id="sub-about">
               <a href="../about/"><span>About us<small>Harrison and the crew</small></span></a>
+              <a href="../community/"><span>Community<small>Giving back</small></span></a>
               <!-- 2026-10-20: Reviews (desktop: in this list so the bar still fits; phone menu has its own top-level link) -->
               <a href="../why-gng/#reviews"><span>Reviews<small>67 Google reviews, 5.0</small></span></a>
               <a href="../five-before-we-drive/"><span>Our promise<small>Five checks before we drive</small></span></a>
@@ -1691,6 +1725,7 @@
           <li><a href="../five-before-we-drive/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Our promise</a></li>
           <li><a href="../faq/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.8"/><path d="M12 17h.01"/></svg>Questions</a></li>
           <li><a href="../about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>About us</a></li>
+          <li><a href="../community/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Community</a></li>
           <li><a href="../join-the-crew/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M2.5 16h19v2.5h-19z"/><path d="M10 8.3V5h4v3.3"/></svg>Join the crew</a></li>
         </ul>
         <div class="menu-ctas">
@@ -1771,17 +1806,15 @@
           <!-- 2026-11-03 (Harrison: "let's sell the fall pass then on the homepage"): Fall Pass header through Nov 30. From Dec 1 the script below puts the mowing photo and header back by itself. -->
           <!-- 2026-11-11: phones get the tall still (frame 1 of broll-home-leaf-tall, cut from the 4K clip). The Dec 1 script below points the <source> at the mowing still (frame 1 of broll-home-tall). -->
           <picture>
-          <source media="(max-width: 767px)" srcset="img/ph/home-leaf-tall-still.jpg 540w, img/home-leaf-tall-still.jpg 720w" sizes="100vw" width="720" height="960" />
-          <img width="1280" height="720" src="img/home-leaf-wide-still.jpg" srcset="img/xs/home-leaf-wide-still.jpg 600w, img/sm/home-leaf-wide-still.jpg 900w, img/md/home-leaf-wide-still.jpg 1200w, img/home-leaf-wide-still.jpg 1280w" sizes="(max-width: 767px) 75vw, 100vw" alt="" fetchpriority="high" onload="this.classList.add('ld')" style="--pos: 40% 50%"
-            data-main-src="img/gbp-mower-stripes.jpg" data-main-srcset="img/ph/gbp-mower-stripes.jpg 576w, img/sm/gbp-mower-stripes.jpg 900w, img/md/gbp-mower-stripes.jpg 1200w, img/gbp-mower-stripes.jpg 1600w" />
+          <source media="(max-width: 767px)" srcset="img/ph/home-tall-still.jpg 540w, img/home-tall-still.jpg 720w" sizes="100vw" width="720" height="960" />
+          <img width="1280" height="720" src="img/gbp-mower-stripes.jpg" srcset="img/ph/gbp-mower-stripes.jpg 576w, img/sm/gbp-mower-stripes.jpg 900w, img/md/gbp-mower-stripes.jpg 1200w, img/gbp-mower-stripes.jpg 1600w" sizes="(max-width: 767px) 75vw, 100vw" alt="" fetchpriority="high" onload="this.classList.add('ld')" style="--pos: 70% 55%" />
           </picture>
           <script>
             (function () {
               var now = new Date();
               if (now >= new Date(2026, 11, 1) || /[?&]dec=1/.test(location.search)) {
                 var i = document.currentScript.parentNode.querySelector('img');
-                var s = i.parentNode.querySelector('source'); if (s) s.srcset = 'img/ph/home-tall-still.jpg 540w, img/home-tall-still.jpg 720w'; // 2026-11-20: phones keep the tall band, now the first frame of broll-home-tall
-                i.srcset = i.dataset.mainSrcset; i.src = i.dataset.mainSrc; i.style.setProperty('--pos', '70% 55%');
+                // 2026-12-02: the picture is the mower photo in the page itself now (no swap here; the swap made phones fetch it twice)
                 i.parentNode.setAttribute('aria-label', "A Grass 'n' Gardens mower on a freshly striped lawn");
                 document.documentElement.classList.add('after-fall');
               }
@@ -2021,6 +2054,26 @@
             <li><span>1</span><i></i><span>0</span></li>
           </ol>
         </div>
+        <!-- 2026-12-02 VIDEO REVIEWS (Harrison: "right by the review section, both... next to each other"). Two real customers, in their own words.
+             Add one: put review-NAME.mp4 (captions burned in) + review-NAME.jpg (cover) in home/video/, then copy a figure below. Recipe: site-build skill, "Testimonial videos". -->
+        <div class="rv-vids">
+          <figure class="vrev reveal" data-video="video/review-altobelli.mp4" data-who="Mr. Altobelli">
+            <figcaption><span class="av" aria-hidden="true">A</span><span class="who"><b class="draft">Mr. Altobelli</b><span class="draft">Video review</span></span></figcaption>
+            <div class="vrev-frame">
+              <img src="video/review-altobelli.jpg" width="540" height="960" alt="Mr. Altobelli, a Grass n Gardens Landscaping customer, talking to the camera" loading="lazy" decoding="async" />
+              <span class="vrev-len">0:26</span>
+              <button class="vid-play" type="button" aria-label="Play Mr. Altobelli's video review, 26 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </figure>
+          <figure class="vrev reveal" data-video="video/review-clay-t.mp4" data-who="Clay T.">
+            <figcaption><span class="av" aria-hidden="true">C</span><span class="who"><b class="draft">Clay T.</b><span class="draft">Video review</span></span></figcaption>
+            <div class="vrev-frame">
+              <img src="video/review-clay-t.jpg" width="540" height="960" alt="Clay T., a Grass n Gardens Landscaping customer in Richfield, talking in his living room" loading="lazy" decoding="async" />
+              <span class="vrev-len">0:28</span>
+              <button class="vid-play" type="button" aria-label="Play Clay T.'s video review, 28 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </figure>
+        </div>
         <div class="rv-three">
           <article class="gshot reveal">
             <header><span class="av" style="background:#1a73e8" aria-hidden="true">J</span>
@@ -2225,6 +2278,7 @@
           <ul>
             <li><a href="../why-gng/">Why G'N'G</a></li>
             <li><a href="../about/">Meet Harrison</a></li>
+            <li><a href="../community/">Community</a></li>
             <li><a href="../our-work/">Our work</a></li>
             <li><a href="../faq/">Questions</a></li>
             <li><a href="../your-year/">Build your year</a></li>
@@ -2873,6 +2927,26 @@
       show(0); setPaused(paused);
     }
   })();
+  </script>
+  <script>
+  // 2026-12-02 VIDEO REVIEWS: the cover photo sits there until a tap; only then is the video made and loaded (nothing added to the first load).
+  // One plays at a time. On phones the video opens full screen so the burned-in captions are big enough to read.
+  document.querySelectorAll('.vrev[data-video]').forEach(card => {
+    const frame = card.querySelector('.vrev-frame'), img = frame.querySelector('img'), btn = frame.querySelector('.vid-play'), len = frame.querySelector('.vrev-len');
+    btn.addEventListener('click', () => {
+      const v = document.createElement('video');
+      v.src = card.dataset.video; v.poster = img.currentSrc || img.src; v.controls = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-label', card.dataset.who + ', video review');
+      document.querySelectorAll('.vrev video').forEach(o => o.pause());
+      img.replaceWith(v); btn.remove(); if (len) len.remove(); card.classList.add('playing');
+      v.addEventListener('play', () => { document.querySelectorAll('.vrev video').forEach(o => { if (o !== v) o.pause(); }); });
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      if (matchMedia('(max-width: 767px)').matches) {
+        try { if (v.requestFullscreen) { const f = v.requestFullscreen(); if (f && f.catch) f.catch(() => {}); } else if (v.webkitEnterFullscreen) v.addEventListener('loadedmetadata', () => { try { v.webkitEnterFullscreen(); } catch (e) {} }, { once: true }); } catch (e) {}
+      }
+      (window.dataLayer = window.dataLayer || []).push({ event: 'video_review_play', who: card.dataset.who, page: 'home' });
+    }, { once: true });
+  });
   </script>
   <script>
     // Phone app helper: saves the site for fast opening and a no-internet screen (see sw.js).

@@ -689,3 +689,24 @@ html:not(#_) .facts li:has(> span) > svg { position: absolute; left: 14px; top: 
 @media (max-width: 374px) { html:not(#_) { --chips-h: 66px; } html:not(#_) .svc-chips { padding: 0 8px; } }
 @media (min-width: 768px) and (max-width: 1179px) { html:not(#_) { --chips-h: 80px; } }
 @media (prefers-reduced-motion: reduce) { html:not(#_) .svc-chips { transition: none; } }
+
+/* 2026-12-01 PARTNER STRIP (Harrison: "an area ... right below the header of our partnerships that wouldn't scroll with the header ...
+   scroll left to right or right to left with all of our partners"). Home + Community only (his pick). Sits OUTSIDE the sticky header,
+   so it scrolls away with the page. Still while there are 1-2 partners; site.js-free roll turns on by itself at 3+ (script in the strip).
+   Markup lives in home/index.html and community/index.html: add a partner to BOTH. Logo files go in home/img/partners/. */
+.partners { background: var(--jersey-blue, #a7cbe0); color: var(--pine, #1d4a22); border-bottom: 3px solid var(--pine, #1d4a22); overflow: hidden; }
+.partners-in { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 44px; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.partners-lbl { flex: none; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.partners-track { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.partners-track a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; text-decoration: none; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 700; font-size: 16px; white-space: nowrap; border-radius: 8px; transition: text-shadow .25s; }
+.partners-track a:hover, .partners-track a:focus-visible { text-shadow: 0 0 6px rgba(255,255,255,.9); }
+.partners-track img { height: 28px; width: auto; display: block; }
+.partners-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--pine, #1d4a22); color: #fff; font-size: 14px; }
+/* 3+ partners: the list doubles and rolls right to left; hover or focus pauses it */
+.partners.roll .partners-in { justify-content: flex-start; padding-right: 0; }
+.partners.roll .partners-win { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.partners.roll .partners-track { width: max-content; padding-right: 32px; animation: partners-roll var(--roll-time, 30s) linear infinite; }
+.partners.roll:hover .partners-track, .partners.roll:focus-within .partners-track { animation-play-state: paused; }
+@keyframes partners-roll { to { transform: translateX(-50%); } }
+@media (max-width: 767px) { .partners-in { min-height: 40px; padding: 0 16px; gap: 12px; } .partners-lbl { font-size: 14px; } .partners-track a { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .partners.roll .partners-win { overflow-x: auto; } .partners.roll .partners-track { animation: none; } }
