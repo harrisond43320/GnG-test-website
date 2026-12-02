@@ -2057,12 +2057,12 @@
         <!-- 2026-12-02 VIDEO REVIEWS (Harrison: "right by the review section, both... next to each other"). Two real customers, in their own words.
              Add one: put review-NAME.mp4 (captions burned in) + review-NAME.jpg (cover) in home/video/, then copy a figure below. Recipe: site-build skill, "Testimonial videos". -->
         <div class="rv-vids">
-          <figure class="vrev reveal" data-video="video/review-altobelli.mp4" data-who="Mr. Altobelli">
-            <figcaption><span class="av" aria-hidden="true">A</span><span class="who"><b class="draft">Mr. Altobelli</b><span class="draft">Video review</span></span></figcaption>
+          <figure class="vrev reveal" data-video="video/review-altobelli.mp4" data-who="Tony A.">
+            <figcaption><span class="av" aria-hidden="true">A</span><span class="who"><b class="draft">Tony A.</b><span class="draft">Video review</span></span></figcaption>
             <div class="vrev-frame">
-              <img src="video/review-altobelli.jpg" width="540" height="960" alt="Mr. Altobelli, a Grass n Gardens Landscaping customer, talking to the camera" loading="lazy" decoding="async" />
+              <img src="video/review-altobelli.jpg" width="540" height="960" alt="Tony A., a Grass n Gardens Landscaping customer, talking to the camera" loading="lazy" decoding="async" />
               <span class="vrev-len">0:26</span>
-              <button class="vid-play" type="button" aria-label="Play Mr. Altobelli's video review, 26 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+              <button class="vid-play" type="button" aria-label="Play Tony A.'s video review, 26 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             </div>
           </figure>
           <figure class="vrev reveal" data-video="video/review-clay-t.mp4" data-who="Clay T.">
@@ -2215,6 +2215,7 @@
     // 2026-11-13 late: 768-959 wide (tablets, half-width browser windows) plays the wide loop too. Only phones from Dec 1 keep the photo (no tall mowing loop yet).
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // 2026-11-20: phones from Dec 1 play broll-home-tall (was: the photo, no loop)
     var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+    if (ph) return; // 2026-12-02 (Harrison: "I rather go back to the images to improve speed"): phones keep the still, no B-roll video. Computers and tablets still play the wide loop.
     var box = document.querySelector('.hero .hero-photo'); if (!box) return;
     var go = function () {
       var v = document.createElement('video');
