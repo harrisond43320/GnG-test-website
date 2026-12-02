@@ -131,6 +131,10 @@
     .dp-ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: 20px; }
     .dp-ctas .btn { flex: 1 1 240px; justify-content: center; }
     .dp .btn-lime { --btn-shadow: var(--ink); }
+  /* 2026-12-02: Richfield dry-lawn photo (real job photo, gbp-stone-house) */
+  .rf-dry { margin: var(--s6) 0 0; max-width: 640px; border-radius: 20px; overflow: hidden; background: #0f2a14; }
+  .rf-dry img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .rf-dry figcaption { padding: 12px 16px; font-size: 15px; font-weight: 600; line-height: 1.35; color: #fff; }
   </style>
   <!-- 2026-10-25: Double Pass season switch, decided before the page paints (fall until Sat 10/31 night; ?season=after / ?season=fall to preview). The script under the section does the rest. -->
   <script>document.documentElement.setAttribute('data-season', (/[?&]season=after/.test(location.search) || (!/[?&]season=fall/.test(location.search) && Date.now() >= Date.UTC(2026, 10, 1, 4))) ? 'after' : 'fall');</script>
@@ -439,6 +443,22 @@
       </div>
     </section>
 
+    <!-- 2026-12-02 search-boost: Richfield aeration block, only facts already on the site. Draft until Harrison OKs the words. -->
+    <section class="sec coal">
+      <div class="wrap">
+        <p class="eyebrow reveal">Aeration in Richfield</p>
+        <h2 class="sec-h reveal" style="margin-top:12px"><span class="draft">Richfield lawns,</span> <b class="draft">aerated every fall<span class="dot">.</span></b></h2>
+        <p class="sec-intro reveal d1 draft">Grass 'n' Gardens is based in Richfield. We take care of 28 yards here, so there's a good chance we're already on your street.</p>
+        <ul class="local reveal d1">
+          <li><b class="draft">Packed clay is why yards go dry in summer</b><span class="draft">Most yards around here sit on clay. Packed clay keeps water from getting down to the roots, so the grass dries out and browns in July and August. Aeration opens it up. We aerate every fall.</span></li>
+          <li><b class="draft">Late August through September</b><span class="draft">The best time to aerate and overseed in Richfield. New grass has time to root before winter.</span></li>
+          <li><b class="draft">Try the Free Soil Check first</b><span class="draft">When a crew is on your street, they test your soil in 3 spots and text you the photos. You don't have to be home. <a href="../soil-check/">See the Soil Check</a></span></li>
+        </ul>
+        <figure class="rf-dry reveal d2"><img data-src="../img/sm/gbp-stone-house.jpg" data-srcset="../img/xs/gbp-stone-house.jpg 600w, ../img/sm/gbp-stone-house.jpg 900w, ../img/md/gbp-stone-house.jpg 1200w" sizes="(max-width: 767px) 92vw, 640px" width="900" height="675" alt="A Richfield front lawn in July with pale, thin, dry grass" loading="lazy" fetchpriority="low" /><figcaption class="draft">A Richfield lawn in July. Packed clay, thin and dry grass.</figcaption></figure>
+        <p class="reveal d2" style="margin-top:20px"><a class="btn btn-ghost" href="../richfield-oh/">Lawn care in Richfield</a></p>
+      </div>
+    </section>
+
     <section class="light sec">
       <div class="wrap">
         <h2 class="sec-h reveal" style="text-align:center"><span class="draft">When it happens</span> <b class="draft">in Ohio<span class="dot">.</span></b></h2>
@@ -493,6 +513,10 @@
           <details class="qa" open>
             <summary><h3 class="draft">When is the best time to aerate a lawn in Ohio?</h3><span class="qa-ic" aria-hidden="true"></span></summary>
             <div class="qa-a"><p class="draft">Early fall, from late August through September. Grass 'n' Gardens aerates and overseeds lawns in Richfield then, because new seed has time to root before winter. Spring is second best.</p></div>
+          </details>
+          <details class="qa">
+            <summary><h3 class="draft">Do you aerate lawns in Richfield, Ohio?</h3><span class="qa-ic" aria-hidden="true"></span></summary>
+            <div class="qa-a"><p class="draft">Yes. Grass 'n' Gardens is based in Richfield and takes care of 28 yards here. We aerate every fall, from late August through September. Most yards around here sit on clay, and packed clay is the reason yards go dry in the summer. Seed is an add-on we quote with your aeration price.</p></div>
           </details>
           <details class="qa">
             <summary><h3 class="draft">What is the Free Soil Check?</h3><span class="qa-ic" aria-hidden="true"></span></summary>
@@ -753,6 +777,14 @@
                            "acceptedAnswer":  {
                                                   "@type":  "Answer",
                                                   "text":  "Early fall, from late August through September. Grass \u0027n\u0027 Gardens aerates and overseeds lawns in Richfield then, because new seed has time to root before winter. Spring is second best."
+                                              }
+                       },
+                       {
+                           "@type":  "Question",
+                           "name":  "Do you aerate lawns in Richfield, Ohio?",
+                           "acceptedAnswer":  {
+                                                  "@type":  "Answer",
+                                                  "text":  "Yes. Grass \u0027n\u0027 Gardens is based in Richfield and takes care of 28 yards here. We aerate every fall, from late August through September. Most yards around here sit on clay, and packed clay is the reason yards go dry in the summer. Seed is an add-on we quote with your aeration price."
                                               }
                        },
                        {
