@@ -1558,6 +1558,23 @@
     .promise p.rem a { color: var(--pine); background: rgba(102,184,74,.22); }
     .promise p.rem a:hover { background: rgba(102,184,74,.4); }
     .promise .wrap { text-align: center; }
+    /* 2026-12-02 (Harrison: "better action between the Five Before We Drive guarantee... like the flashlight one... unique"; picked 1a = plays by itself).
+       The five checks start dim. When the section scrolls in, a soft lime light walks over them one by one (phones: top to bottom) and each one lights up with a tick.
+       Without JS, or with reduced motion, nothing is dimmed: the plain chips show. */
+    .promise .checks { position: relative; justify-content: center; }
+    .promise .checks li { position: relative; z-index: 1; transition: background .35s ease, color .35s ease, border-color .35s ease, opacity .35s ease, transform .35s ease, box-shadow .35s ease; }
+    /* the Nov 20 check-off (later in this file) is switched off while the light version is armed */
+    .promise .checks.arm li, .promise .checks.arm li::after { animation: none !important; }
+    .promise .checks.arm li { opacity: .5; border-style: dashed; background: var(--mist); }
+    .promise .checks.arm li::after { background-color: transparent; background-size: 0; box-shadow: inset 0 0 0 2px var(--forest); transition: background-color .3s ease, background-size .3s var(--spring, ease), transform .3s var(--spring, ease); }
+    .promise .checks.arm li.lit { opacity: 1; border-style: solid; background: var(--pine); color: #fff; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(102,184,74,.28), 0 8px 20px rgba(29,74,34,.22); }
+    .promise .checks.arm li.lit::before { color: var(--lime); }
+    .promise .checks.arm li.lit::after { background-color: var(--lime); background-size: 14px; box-shadow: inset 0 0 0 2px var(--lime); transform: scale(1.12); }
+    .promise .checks .beam { position: absolute; z-index: 0; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle, rgba(102,184,74,.55) 0%, rgba(102,184,74,.22) 38%, rgba(102,184,74,0) 70%); transition: transform .5s cubic-bezier(.4,0,.2,1), opacity .4s ease; }
+    .promise .checks .beam.on { opacity: 1; }
+    @media (max-width: 767px) { .promise .checks { flex-direction: column; align-items: stretch; } .promise .checks .beam { width: 130px; height: 130px; margin: -65px 0 0 -65px; } }
+    @media (prefers-reduced-motion: reduce) { .promise .checks .beam { display: none; } }
     .promise .checks { justify-content: center; }
     .promise .checks li { text-align: left; }
     /* phones: five even rows, full width (he likes symmetry; ragged tags looked messy) */
@@ -2206,6 +2223,29 @@
     </section>
   </main>
 
+  <script>
+  // 2026-12-02 Five checks: a light walks over the five checks once, when the section scrolls into view (Harrison 1a: plays by itself).
+  (function () {
+    var ol = document.querySelector('.promise .checks'); if (!ol || !('IntersectionObserver' in window)) return;
+    var lis = [].slice.call(ol.children), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return; // reduced motion: the plain chips stay as they are
+    var beam = document.createElement('span'); beam.className = 'beam'; beam.setAttribute('aria-hidden', 'true'); ol.insertBefore(beam, ol.firstChild);
+    ol.classList.add('arm');
+    var run = function () {
+      var base = ol.getBoundingClientRect();
+      lis.forEach(function (li, i) {
+        setTimeout(function () {
+          var r = li.getBoundingClientRect(), b = ol.getBoundingClientRect();
+          beam.style.transform = 'translate(' + (r.left - b.left + r.width / 2) + 'px,' + (r.top - b.top + r.height / 2) + 'px)';
+          beam.classList.add('on'); li.classList.add('lit');
+          if (i === lis.length - 1) setTimeout(function () { beam.classList.remove('on'); }, 700);
+        }, 500 + i * 650);
+      });
+    };
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.6 });
+    io.observe(ol);
+  })();
+  </script>
   <script>
   // 2026-10-31 clean-up plan #7: on computers a muted loop of the 4K clips (broll-home-wide, make-broll.ps1) fades in over the
   // header photo after the page has loaded, so the photo stays the first big paint (speed). Phones keep the photo. Until the truck-wrap video.
