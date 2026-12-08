@@ -710,3 +710,52 @@ html:not(#_) .facts li:has(> span) > svg { position: absolute; left: 14px; top: 
 @keyframes partners-roll { to { transform: translateX(-50%); } }
 @media (max-width: 767px) { .partners-in { min-height: 40px; padding: 0 16px; gap: 12px; } .partners-lbl { font-size: 14px; } .partners-track a { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .partners.roll .partners-win { overflow-x: auto; } .partners.roll .partners-track { animation: none; } }
+
+/* 2026-12-07 NEW LOOK (12/4 print look), scoped to body.nl so other pages do not change. Scene above the footer. */
+.nl-scene { position: relative; background: #a7cbe0; height: clamp(300px, 28vw, 440px); overflow: hidden; }
+.nl-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; display: block; }
+.nl-ask { position: absolute; z-index: 1; left: clamp(20px, 6vw, 110px); top: clamp(26px, 4vw, 64px); display: inline-block;
+  background: var(--forest); border: 4px solid var(--pine); border-radius: 18px; padding: 24px 30px 14px 30px; text-decoration: none;
+  box-shadow: 6px 6px 0 var(--pine); transition: transform .2s ease, box-shadow .2s ease; }
+.nl-ask:hover, .nl-ask:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 5px rgba(102,184,74,.35), 6px 8px 0 var(--pine); outline: none; }
+.nl-letter { display: block; font-family: 'Alfa Slab One', serif; font-weight: 400; color: #fff; line-height: 1.08; letter-spacing: .01em; text-transform: uppercase;
+  -webkit-text-stroke: .14em var(--pine); paint-order: stroke fill; transform: skewX(-8deg);
+  text-shadow: 0.122em 0em 0 var(--lime), 0.113em 0.047em 0 var(--lime), 0.086em 0.086em 0 var(--lime), 0.047em 0.113em 0 var(--lime), 0em 0.122em 0 var(--lime), -0.047em 0.113em 0 var(--lime), -0.086em 0.086em 0 var(--lime), -0.113em 0.047em 0 var(--lime), -0.122em 0em 0 var(--lime), -0.113em -0.047em 0 var(--lime), -0.086em -0.086em 0 var(--lime), -0.047em -0.113em 0 var(--lime), 0em -0.122em 0 var(--lime), 0.047em -0.113em 0 var(--lime), 0.086em -0.086em 0 var(--lime), 0.113em -0.047em 0 var(--lime), 0.152em 0.03em 0 var(--pine), 0.143em 0.077em 0 var(--pine), 0.116em 0.116em 0 var(--pine), 0.077em 0.143em 0 var(--pine), 0.03em 0.152em 0 var(--pine), -0.017em 0.143em 0 var(--pine), -0.056em 0.116em 0 var(--pine), -0.083em 0.077em 0 var(--pine), -0.092em 0.03em 0 var(--pine), -0.083em -0.017em 0 var(--pine), -0.056em -0.056em 0 var(--pine), -0.017em -0.083em 0 var(--pine), 0.03em -0.092em 0 var(--pine), 0.077em -0.083em 0 var(--pine), 0.116em -0.056em 0 var(--pine), 0.143em -0.017em 0 var(--pine); }
+.nl-ask .nl-letter { font-size: clamp(30px, 3.2vw, 48px); }
+@media (max-width: 700px) {
+  .nl-scene { height: auto; padding-top: 34px; text-align: center; }
+  .nl-scene > img { position: static; height: 220px; margin-top: -8px; }
+  .nl-ask { position: relative; left: auto; top: auto; }
+}
+
+/* 2026-12-07 NEW LOOK (a): the page's one headline in the locked lettering (white, pine line, lime outline, hard pine shadow, logo lean).
+   The small .thin line above it stays plain. */
+.nl .hero h1, .nl .page-hero h1, .nl .ty h1 { color: #fff; font-style: italic; letter-spacing: .03em;
+  -webkit-text-stroke: .14em var(--pine); paint-order: stroke fill; text-shadow: 0.122em 0em 0 var(--lime), 0.113em 0.047em 0 var(--lime), 0.086em 0.086em 0 var(--lime), 0.047em 0.113em 0 var(--lime), 0em 0.122em 0 var(--lime), -0.047em 0.113em 0 var(--lime), -0.086em 0.086em 0 var(--lime), -0.113em 0.047em 0 var(--lime), -0.122em 0em 0 var(--lime), -0.113em -0.047em 0 var(--lime), -0.086em -0.086em 0 var(--lime), -0.047em -0.113em 0 var(--lime), 0em -0.122em 0 var(--lime), 0.047em -0.113em 0 var(--lime), 0.086em -0.086em 0 var(--lime), 0.113em -0.047em 0 var(--lime), 0.152em 0.03em 0 var(--pine), 0.143em 0.077em 0 var(--pine), 0.116em 0.116em 0 var(--pine), 0.077em 0.143em 0 var(--pine), 0.03em 0.152em 0 var(--pine), -0.017em 0.143em 0 var(--pine), -0.056em 0.116em 0 var(--pine), -0.083em 0.077em 0 var(--pine), -0.092em 0.03em 0 var(--pine), -0.083em -0.017em 0 var(--pine), -0.056em -0.056em 0 var(--pine), -0.017em -0.083em 0 var(--pine), 0.03em -0.092em 0 var(--pine), 0.077em -0.083em 0 var(--pine), 0.116em -0.056em 0 var(--pine), 0.143em -0.017em 0 var(--pine); }
+.nl .hero h1 .thin { font-style: normal; -webkit-text-stroke: 0; text-shadow: 0 2px 18px rgba(0,0,0,.45); letter-spacing: -0.01em; }
+.nl .hero h1 .dot, .nl .page-hero h1 .dot { color: #fff; }
+/* NEW LOOK (b): pine frame + thin lime line on the yard plan form and the "we call you" card (business card back style) */
+.nl .form-card, .nl .call-card { border-top: 0; box-shadow: inset 0 0 0 8px var(--pine), inset 0 0 0 11px var(--lime), 6px 6px 0 rgba(0,0,0,.25); }
+.nl .form-card { padding: calc(var(--s8) + 6px); }
+
+/* 2026-12-07 NEW LOOK (d): the FIVE tick badge becomes the logo teardrop (point up). The shape is a rounded square with one sharp
+   corner, turned with the separate 'rotate' property so the check-off animation's transform: scale() still works.
+   The tick inside is pre-turned +45 deg so it reads straight. */
+.nl .promise .checks li::after { width: 21px; height: 21px; border-radius: 50% 0 50% 50%; rotate: -45deg; margin-top: 3px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(45 12 12)'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* 2026-12-07 NEW LOOK (c): Dec pre-sell band under the menu (home). Pine band, plan name in the locked lettering, one line, one link. */
+.nl-presell { background: var(--pine); color: #fff; border-bottom: 3px solid var(--lime); }
+.nl-presell .nl-presell-in { display: flex; align-items: center; justify-content: center; gap: 10px 22px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 14px; text-align: center; color: #fff; text-decoration: none; }
+.nl-presell .nl-letter { font-size: 26px; }
+.nl-presell-txt { display: block; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.nl-presell-txt small { display: block; font-size: 14px; font-weight: 500; opacity: .85; }
+.nl-presell-go { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: var(--lime); color: #17391b; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; transition: box-shadow .2s ease, transform .2s ease; }
+.nl-presell-in:hover .nl-presell-go, .nl-presell-in:focus-visible .nl-presell-go { box-shadow: 0 0 0 4px rgba(102,184,74,.35); transform: translateY(-1px); outline: none; }
+@media (max-width: 700px) { .nl-presell .nl-presell-in { gap: 4px; padding-top: 16px; padding-bottom: 10px; } .nl-presell .nl-letter { font-size: 21px; } .nl-presell-txt { font-size: 15px; } .nl-presell-txt small::after { content: ' \2192'; } .nl-presell-txt small { font-size: 13px; } .nl-presell-go { display: none; } }
+.nl-presell .nl-presell-in:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
+
+/* 2026-12-07 NEW LOOK (e): thank-you page. The tile there is a plain sign, not a button (no hover lift). */
+.nl-scene-ty .nl-ask { cursor: default; }
+.nl-scene-ty .nl-ask:hover { transform: none; box-shadow: 6px 6px 0 var(--pine); }
+.nl .ty h1 { font-size: clamp(40px, 8vw, 104px); line-height: 1; } /* the heavier lettering ran 4 lines on phones at 52px */

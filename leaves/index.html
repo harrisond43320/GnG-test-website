@@ -12,7 +12,7 @@
   <meta property="og:title" content="Your leaf price | Grass 'n' Gardens" />
   <meta property="og:description" content="Leaves gone every time. Proof every visit. Text LEAVES and get your price within 24 hours." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://www.grassngardens.com/img/leaf-after.jpg" />
+  <meta property="og:image" content="https://www.grassngardens.com/img/share-yard-plan.png" /><!-- 2026-12-07 new look: branded link preview (scene + GET MY YARD PLAN), 1200x630 -->
   <meta property="og:url" content="https://www.grassngardens.com/leaves/" />
   <link rel="canonical" href="https://www.grassngardens.com/leaves/" />
   <meta name="robots" content="noindex, follow" />
@@ -81,7 +81,7 @@
     .lv-fivelab a { color: var(--forest); }
   </style>
 </head>
-<body>
+<body class="nl">
   <a class="skip" href="#top">Skip to main content</a>
 
   <div class="topbar" hidden></div>
@@ -277,6 +277,11 @@
   <!-- @footer -->
   <!-- FOOTER (2026-10-07: one footer for every page; edit _partials/footer.html, then run sync-partials.ps1).
        Social links: Instagram, Facebook, YouTube, TikTok, Nextdoor (TikTok and Nextdoor found on the Google profile 2026-10-07). Add more when Harrison sends them. -->
+  <!-- 2026-12-07 new look: logo-parts scene + the ask, above the footer. Every page. sync-partials.ps1 fills the SCENE token on the next line (link + words by page; thank-you gets the Thanks sign). -->
+<section class="nl-scene" aria-label="Get my leaf price">
+  <a class="nl-ask" href="#leaf-form"><span class="nl-letter">Get my<br>leaf price</span></a>
+  <img src="../brand_assets/scene/horizon.svg" alt="" loading="lazy" width="1600" height="420" />
+</section>
   <footer class="site">
     <div class="wrap">
       <div class="foot-cols">
@@ -322,7 +327,7 @@
           <ul>
             <li><a href="tel:+14406679642">Call (440) 667-9642</a></li>
             <li><a href="sms:+14406679642">Text (440) 667-9642</a></li>
-            <li><a href="mailto:grassngardens4u@gmail.com">grassngardens4u@gmail.com</a></li>
+            <li><a href="mailto:office@grassngardens.com">office@grassngardens.com</a></li>
             <li><a href="https://www.google.com/search?q=Grass+%27n%27+Gardens&amp;kgmid=/g/11z2hh7ltb#lrd=0x8e901f29245b6c0d:0xf27d7415d03a3dd8,1,,,," target="_blank" rel="noopener">Google reviews</a></li>
           </ul>
         </div>
@@ -427,7 +432,7 @@
     var now = q && q[1] === 'after' ? new Date(2026, 10, 20) : new Date();
     document.querySelectorAll('[data-until]').forEach(function (e) { if (now >= new Date(e.dataset.until + 'T00:00:00')) e.remove(); });
 
-    var FORM_KEY = '400879f5-5c14-4f34-a5aa-e9b00f5efea1'; // same public Web3Forms key as the homepage form; leads go to grassngardens4u@gmail.com
+    var FORM_KEY = '400879f5-5c14-4f34-a5aa-e9b00f5efea1'; // same public Web3Forms key as the homepage form; leads go to office@grassngardens.com
     var form = document.querySelector('[data-leaf-form]');
     var card = document.getElementById('leaf-form');
     var src = (new URLSearchParams(location.search).get('src') || 'direct').replace(/[^\w-]/g, '').slice(0, 40);
@@ -480,7 +485,7 @@
             track('form_service_fail', { form: 'leaf_map' });
             var body = encodeURIComponent('LEAVES my address is ' + val('address') + '. ' + val('name') + ', ' + val('phone'));
             var link = card.querySelector('[data-fail-link]');
-            link.href = matchMedia('(pointer: coarse)').matches ? 'sms:+14406679642?&body=' + body : 'mailto:grassngardens4u@gmail.com?subject=' + encodeURIComponent('Leaf price: ' + val('address')) + '&body=' + body;
+            link.href = matchMedia('(pointer: coarse)').matches ? 'sms:+14406679642?&body=' + body : 'mailto:office@grassngardens.com?subject=' + encodeURIComponent('Leaf price: ' + val('address')) + '&body=' + body;
             var fail = card.querySelector('[data-fail]'); fail.hidden = false; fail.focus();
           }
         });

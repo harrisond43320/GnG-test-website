@@ -13,7 +13,7 @@
   <meta property="og:title" content="HOA and Commercial Lawn Care | Grass 'n' Gardens" />
   <meta property="og:description" content="A written scope, a month-by-month calendar, and one person to text." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://www.grassngardens.com/img/gbp-open-lawn.jpg" />
+  <meta property="og:image" content="https://www.grassngardens.com/img/share-yard-plan.png" /><!-- 2026-12-07 new look: branded link preview (scene + GET MY YARD PLAN), 1200x630 -->
   <meta property="og:url" content="https://www.grassngardens.com/hoa-commercial/" />
   <link rel="canonical" href="https://www.grassngardens.com/hoa-commercial/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -70,7 +70,7 @@
     .hoa-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s8); }
   </style>
 </head>
-<body>
+<body class="nl">
   <a class="skip" href="#top">Skip to main content</a>
 
   <div class="topbar" hidden><!-- 2026-11-03: hidden on the HOA page (Alex + Charlie, blind grade: a homeowner offer on a board page) -->
@@ -218,7 +218,7 @@
         <div class="hero-ctas reveal d3">
           <a class="btn btn-lime" href="../?need=hoa#plan-form">Ask for a bid
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="mailto:grassngardens4u@gmail.com?subject=Bid%20request">Email Harrison</a>
+          <a class="btn btn-ghost" href="mailto:office@grassngardens.com?subject=Bid%20request">Email Harrison</a>
         </div>
         <!-- 2026-11-11 (busy cuts, phones only): the board-meeting line moved up here from "For the board" below; it is hidden on computers and the list item below is hidden on phones. -->
         <p class="hoa-board draft">Harrison comes to your board meeting and answers questions in person.</p>
@@ -311,7 +311,7 @@
           <li><b>Brecksville and Broadview Heights</b><span class="draft">Cuyahoga County, just north of our Richfield shop. <a href="../hoa-commercial-brecksville-broadview-heights/">See Brecksville and Broadview Heights</a></span></li>
           <li><b>Akron</b><span class="draft">Commercial lawn care and HOA landscaping in Akron. <a href="../hoa-commercial-akron/">See Akron</a></span></li>
         </ul>
-        <div class="hoa-cta reveal d2"><a class="btn btn-lime" href="mailto:grassngardens4u@gmail.com?subject=Vendor%20packet%20request"><span class="draft">Get our vendor packet</span></a></div>
+        <div class="hoa-cta reveal d2"><a class="btn btn-lime" href="mailto:office@grassngardens.com?subject=Vendor%20packet%20request"><span class="draft">Get our vendor packet</span></a></div>
       </div>
     </section>
 
@@ -334,7 +334,7 @@
           <p class="eyebrow">Questions</p>
           <h2 id="faq-title"><span class="draft">Board questions,</span> <b class="draft">straight answers<span class="dot">.</span></b></h2>
           <p class="draft">Don't see yours? Email or text Harrison.</p>
-          <a class="btn btn-dark" href="mailto:grassngardens4u@gmail.com?subject=Bid%20request">Email Harrison
+          <a class="btn btn-dark" href="mailto:office@grassngardens.com?subject=Bid%20request">Email Harrison
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="faq-list reveal d1">
@@ -370,7 +370,7 @@
         <div class="hoa-cta reveal d3">
           <a class="btn btn-lime" href="../?need=hoa#plan-form">Ask for a bid
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="mailto:grassngardens4u@gmail.com?subject=Bid%20request">Email Harrison</a>
+          <a class="btn btn-ghost" href="mailto:office@grassngardens.com?subject=Bid%20request">Email Harrison</a>
         </div>
       </div>
     </section>
@@ -379,6 +379,11 @@
   <!-- @footer -->
   <!-- FOOTER (2026-10-07: one footer for every page; edit _partials/footer.html, then run sync-partials.ps1).
        Social links: Instagram, Facebook, YouTube, TikTok, Nextdoor (TikTok and Nextdoor found on the Google profile 2026-10-07). Add more when Harrison sends them. -->
+  <!-- 2026-12-07 new look: logo-parts scene + the ask, above the footer. Every page. sync-partials.ps1 fills the SCENE token on the next line (link + words by page; thank-you gets the Thanks sign). -->
+<section class="nl-scene" aria-label="Ask for a bid">
+  <a class="nl-ask" href="../?need=hoa#plan-form"><span class="nl-letter">Ask for<br>a bid</span></a>
+  <img src="../brand_assets/scene/horizon.svg" alt="" loading="lazy" width="1600" height="420" />
+</section>
   <footer class="site">
     <div class="wrap">
       <div class="foot-cols">
@@ -424,7 +429,7 @@
           <ul>
             <li><a href="tel:+14406679642">Call (440) 667-9642</a></li>
             <li><a href="sms:+14406679642">Text (440) 667-9642</a></li>
-            <li><a href="mailto:grassngardens4u@gmail.com">grassngardens4u@gmail.com</a></li>
+            <li><a href="mailto:office@grassngardens.com">office@grassngardens.com</a></li>
             <li><a href="https://www.google.com/search?q=Grass+%27n%27+Gardens&amp;kgmid=/g/11z2hh7ltb#lrd=0x8e901f29245b6c0d:0xf27d7415d03a3dd8,1,,,," target="_blank" rel="noopener">Google reviews</a></li>
           </ul>
         </div>
