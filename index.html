@@ -1641,6 +1641,9 @@
     .gshot .hl { box-shadow: none; background: rgba(102,184,74,.3); }
     .gshot .hl, .mini-quote .hl { padding: 1px 4px; margin: 0 -4px; } /* the wash hangs over the spaces, so the period after it stays tight to the last word */
   </style>
+  <!-- 2026-12-09: 'after-fall' is set here, before anything paints. It used to be set only by the header script below the service row,
+       so on computers the Leaves card was drawn first in line and then hopped to the end (layout shift 0.047). The header script still sets it too (harmless). -->
+  <script>if (new Date() >= new Date(2026, 11, 1) || /[?&]dec=1/.test(location.search)) document.documentElement.classList.add('after-fall');</script>
 </head>
 <body class="nl">
   <a class="skip" href="#top">Skip to main content</a>
@@ -1769,14 +1772,6 @@
   <!-- /@header -->
 
 <!-- 2026-12-07 new look (c): Dec pre-sell band, home only, under the menu. Removes itself after Dec 23, 2026 (the free extras end). Words are draft until Harrison OKs. -->
-<aside class="nl-presell" aria-label="The Spring to Fall Plan">
-  <a class="wrap nl-presell-in" href="#plan-form">
-    <span class="nl-letter">The Spring to Fall Plan</span>
-    <span class="nl-presell-txt draft">Sign by Dec 23 and we add fall aeration free. <small>When you pay in full or in 2 payments.</small></span>
-    <span class="nl-presell-go">Get my yard plan <span aria-hidden="true">&rarr;</span></span>
-  </a>
-</aside>
-<script>(function(){ if (new Date() >= new Date(2026, 11, 24)) { var b = document.querySelector('.nl-presell'); if (b) b.remove(); } })();</script>
   <!-- 2026-11-12 round 2 (Harrison: "I do like the top header for sure"): the service row in its own pine band right under the menu, on every screen size.
        Swipe sideways; it never moves by itself. Phones: it sticks under the menu and shrinks to icon + word once you scroll ("I like that option to shrink").
        Leaves first in leaf season; after Nov 30 Mowing leads and Leaves moves near the end (CSS order). Thumbnails 232x144 in img/rail/.
@@ -1788,14 +1783,14 @@
     <div class="wrap">
       <nav class="hero-rail" id="services" aria-label="Our services">
         <a class="rail-offer" href="#plan"><b>2027</b><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span class="draft">Spring to Fall Plan</span></span></a>
-        <a class="rail-leaves" href="../fall-cleanup/?src=home-rail"><img src="img/rail/leaves.jpg" width="116" height="72" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19l8-8"/></svg>Leaves</span></a>
-        <a href="../lawn-mowing/?src=home-rail"><img src="img/rail/mowing.jpg" width="116" height="72" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13l1-5H6z"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><path d="M17 10l3-6"/></svg>Mowing</span></a>
-        <a href="../mulch-beds/?src=home-rail"><img src="img/rail/mulch.jpg" width="116" height="72" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20l-5-8-3 3-3-5-5 6z"/><path d="M8 16h.01M12 15h.01M15 17h.01"/></svg>Mulch</span></a>
+        <a class="rail-leaves" href="../fall-cleanup/?src=home-rail"><img src="img/rail/leaves.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19l8-8"/></svg>Leaves</span></a>
+        <a href="../lawn-mowing/?src=home-rail"><img src="img/rail/mowing.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13l1-5H6z"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><path d="M17 10l3-6"/></svg>Mowing</span></a>
+        <a href="../mulch-beds/?src=home-rail"><img src="img/rail/mulch.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20l-5-8-3 3-3-5-5 6z"/><path d="M8 16h.01M12 15h.01M15 17h.01"/></svg>Mulch</span></a>
         <!-- 2026-11-13 evening (Harrison: "bush trimming... that's one of our services, it should be in there"). Photo = gallery-21 (round boxwoods, Revere "R" sign in the middle; Harrison picked it over gbp-hedge). -->
-        <a href="../mulch-beds/?src=home-rail-trim"><img src="img/rail/trimming.jpg" width="116" height="72" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Bush trimming</span></a>
-        <a href="../aeration-fertilizer/?src=home-rail"><img src="img/rail/aeration.jpg" width="116" height="72" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Aeration</span></a>
-        <a href="../yard-design/?src=home-rail"><img src="img/rail/planting.jpg" width="116" height="72" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M12 16v5M7 21h10"/></svg>Planting</span></a>
-        <a class="rail-hoa" href="../hoa-commercial/?src=home-rail"><img src="img/rail/hoa.jpg" width="116" height="72" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg>HOA</span></a>
+        <a href="../mulch-beds/?src=home-rail-trim"><img src="img/rail/trimming.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Bush trimming</span></a>
+        <a href="../aeration-fertilizer/?src=home-rail"><img src="img/rail/aeration.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Aeration</span></a>
+        <a href="../yard-design/?src=home-rail"><img src="img/rail/planting.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M12 16v5M7 21h10"/></svg>Planting</span></a>
+        <a class="rail-hoa" href="../hoa-commercial/?src=home-rail"><img src="img/rail/hoa.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg>HOA</span></a>
       </nav>
     </div>
     <script>
@@ -1820,6 +1815,14 @@
       })();
     </script>
   </div>
+<aside class="nl-presell" aria-label="The Spring to Fall Plan">
+  <a class="wrap nl-presell-in" href="#plan-form">
+    <span class="nl-letter">The Spring to Fall Plan</span>
+    <span class="nl-presell-txt draft">Sign by Dec 23 and we add fall aeration free. <small>When you pay in full or in 2 payments.</small></span>
+    <span class="nl-presell-go">Get my yard plan <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</aside>
+<script>(function(){ if (new Date() >= new Date(2026, 11, 24)) { var b = document.querySelector('.nl-presell'); if (b) b.remove(); } })();</script>
 
   <main id="top">
     <!-- 2026-10-31: the Double Pass strip (expired 10/31) and the leaf strip came out; the top bar is the one banner now (save-5% removed 2026-11-13). -->

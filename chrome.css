@@ -759,3 +759,54 @@ html:not(#_) .facts li:has(> span) > svg { position: absolute; left: 14px; top: 
 .nl-scene-ty .nl-ask { cursor: default; }
 .nl-scene-ty .nl-ask:hover { transform: none; box-shadow: 6px 6px 0 var(--pine); }
 .nl .ty h1 { font-size: clamp(40px, 8vw, 104px); line-height: 1; } /* the heavier lettering ran 4 lines on phones at 52px */
+
+/* 2026-12-08 SERVICE DROPS (localhost, round 1; Harrison 12/7: "redesigning the very top with the, what says leaves, mowing... please do so";
+   12/2: build on the teardrop). Every service picture sits inside the logo's teardrop: pine line, tip up with the logo's lean.
+   Phones + tablets: the header chips (every page) go from circles to drops. Computers (home): the white picture cards on a pine band
+   become drops on white, right under the menu, and the Dec pre-sell band sits under them (markup moved in home/index.html), so there is
+   one green band, not two. The "2027" drop only shows when the pre-sell band is gone (it would say the plan name twice).
+   To undo: delete this whole block and move the nl-presell aside back above #rail-band. */
+:root { --drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 118' preserveAspectRatio='none'%3E%3Cpath d='M57 0C59 21 100 46 100 75C100 99 78 118 50 118C22 118 0 99 0 75C0 44 46 25 57 0Z'/%3E%3C/svg%3E"); }
+@media (max-width: 1179px) {
+  html:not(#_) .svc-chips i { width: 44px; height: 52px; border: 0; border-radius: 0; background: none; }
+  html:not(#_) .svc-chips i::before { content: ''; position: absolute; inset: 0; background: var(--pine); -webkit-mask: var(--drop) center / 100% 100% no-repeat; mask: var(--drop) center / 100% 100% no-repeat; }
+  html:not(#_) .svc-chips img { position: absolute; left: 3px; top: 5px; width: calc(100% - 6px); height: calc(100% - 8px); border-radius: 0; background: var(--mist); -webkit-mask: var(--drop) center / 100% 100% no-repeat; mask: var(--drop) center / 100% 100% no-repeat; }
+  html:not(#_) .svc-chips .ri { z-index: 1; }
+  html:not(#_) .svc-chips .chip-all i { background: none; }
+  html:not(#_) .svc-chips .chip-all i::before { background: var(--forest); }
+  html:not(#_) .svc-chips .chip-all svg { position: relative; margin-top: 8px; }
+  html:not(#_) .svc-chips a[aria-current="page"] i { box-shadow: none; filter: drop-shadow(2px 0 0 var(--lime)) drop-shadow(-2px 0 0 var(--lime)) drop-shadow(0 2px 0 var(--lime)) drop-shadow(0 -2px 0 var(--lime)); }
+}
+@media (max-width: 374px) { html:not(#_) .svc-chips i { width: 40px; height: 47px; } }
+@media (min-width: 768px) and (max-width: 1179px) { html:not(#_) .svc-chips i { width: 50px; height: 59px; } }
+@media (min-width: 1180px) {
+  html:not(#_) .rail-band { background: #fff; padding: 2px 0 8px; }
+  html:not(#_) .hero-rail { gap: 10px; padding: 4px 0 0; justify-content: center; overflow: visible; }
+  html:not(#_) .hero-rail a { position: relative; width: auto; min-width: 124px; padding: 0 8px; align-items: center; overflow: visible; background: none; border: 0; border-radius: 12px; color: var(--pine); font-size: 16px; transition: transform .2s var(--ease-out); }
+  html:not(#_) .hero-rail a::before { content: ''; position: absolute; top: 0; left: 50%; width: 100px; height: 118px; margin-left: -50px; background: var(--pine); -webkit-mask: var(--drop) center / 100% 100% no-repeat; mask: var(--drop) center / 100% 100% no-repeat; transition: background-color .2s; }
+  html:not(#_) .hero-rail img { position: relative; flex: none; width: 92px; height: 108px; margin: 6.5px 0 3.5px; object-fit: cover; background: var(--mist); -webkit-mask: var(--drop) center / 100% 100% no-repeat; mask: var(--drop) center / 100% 100% no-repeat; }
+  html:not(#_) .hero-rail span { flex: none; min-height: 24px; padding: 4px 0 0; white-space: nowrap; }
+  html:not(#_) .hero-rail a:hover { transform: translateY(-2px); }
+  html:not(#_) .hero-rail a:hover::before, html:not(#_) .hero-rail a:focus-visible::before { background: var(--lime); }
+  html:not(#_) .hero-rail a:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+  /* the offer drop: forest drop, white year. Only when the pre-sell band is not on the page. */
+  html:not(#_) .hero-rail .rail-offer { width: auto; background: none; }
+  html:not(#_) .hero-rail .rail-offer::before { display: none; }
+  html:not(#_) .hero-rail .rail-offer b { flex: none; width: 100px; height: 118px; padding-top: 22px; font-size: 26px; -webkit-mask: var(--drop) center / 100% 100% no-repeat; mask: var(--drop) center / 100% 100% no-repeat; }
+  html:not(#_) .hero-rail .rail-offer span { flex: none; min-height: 24px; padding: 4px 0 0; }
+  html:has(.nl-presell) .hero-rail .rail-offer { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html:not(#_) .hero-rail a { transition: none; } html:not(#_) .hero-rail a:hover { transform: none; } }
+@media (min-width: 1180px) {
+  /* 2026-12-09 round 2: the 7 pictures are now cut tall for the drop (200x236 files, 114x134 chips), so no aiming is needed. Drops 88x104 -> 100x118. */
+}
+/* the drops are taller than the old circles, so the chip row gets that much more room (the page spacer uses the same number) */
+@media (max-width: 1179px) { html:not(#_) { --chips-h: 78px; } }
+@media (max-width: 374px) { html:not(#_) { --chips-h: 73px; } }
+@media (min-width: 768px) and (max-width: 1179px) { html:not(#_) { --chips-h: 89px; } }
+@media (max-width: 1179px) { html:not(#_) section[id] { scroll-margin-top: 162px; } } /* jump links land below the taller chip row */
+/* 2026-12-09 round 2 (Harrison: "Yes, do round 2"): on phones each chip is as wide as its word plus an even share of the spare room,
+   so "Trimming" and "Aeration" no longer touch. Every tap stays 44px or wider (the drop is 44). */
+@media (max-width: 767px) { html:not(#_) .svc-chips a { flex: 1 1 auto; } }
+/* the "2027" drop's label is a span inside a span; without this it sat 4px lower than the other labels (checked 12/9 with the pre-sell band taken off) */
+@media (min-width: 1180px) { html:not(#_) .hero-rail .rail-offer span span { padding: 0; min-height: 0; } }
