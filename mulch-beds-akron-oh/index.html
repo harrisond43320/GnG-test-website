@@ -88,6 +88,7 @@
               <a href="../fall-cleanup/"><span>Fall cleanups<small>A photo every visit</small></span></a>
               <a href="../spring-cleanup/"><span>Spring cleanups<small>Ready before your first mow</small></span></a>
               <a href="../mulch-beds/"><span>Mulch, beds and bushes<small>Weeds out, fresh mulch, sharp edge</small></span></a>
+              <a href="../bush-trimming/"><span>Bush trimming<small class="draft">Every bush shaped, every clipping picked up</small></span></a>
               <a href="../yard-design/"><span>Planting and bed refresh<small>The right plant in the right spot</small></span></a>
               <a href="../aeration-fertilizer/"><span>Aeration and fertilizer<small>Try the screwdriver test</small></span></a>
               <!-- 2026-10-15: Soil Check page (noindex, so it is only reachable from links like this one and Harrison's texts) -->
@@ -142,12 +143,20 @@
       <a href="../lawn-mowing/" data-chip="mowing"><i><img src="../img/rail/chip-mowing.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13l1-5H6z"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><path d="M17 10l3-6"/></svg></i><span>Mowing</span></a>
       <a class="chip-more" href="../spring-cleanup/" data-chip="spring"><i><img src="../img/rail/chip-spring.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 15 9"/><path d="M12 6l6 6M13.5 4.5 12 6M15.5 6.5 14 8M17.5 8.5 16 10M19.5 10.5 18 12"/></svg></i><span>Spring</span></a>
       <a href="../mulch-beds/" data-chip="mulch"><i><img src="../img/rail/chip-mulch.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20l-5-8-3 3-3-5-5 6z"/><path d="M8 16h.01M12 15h.01M15 17h.01"/></svg></i><span>Mulch</span></a>
-      <a href="../mulch-beds/?src=chip-trim" data-chip="trimming"><i><img src="../img/rail/chip-trimming.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></i><span>Trimming</span></a>
+      <a href="../bush-trimming/" data-chip="trimming"><i><img src="../img/rail/chip-trimming.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></i><span>Trimming</span></a>
       <a href="../aeration-fertilizer/" data-chip="aeration"><i><img src="../img/rail/chip-aeration.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></i><span>Aeration</span></a>
       <a class="chip-more" href="../yard-design/" data-chip="planting"><i><img src="../img/rail/chip-planting.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M12 16v5M7 21h10"/></svg></i><span>Planting</span></a>
       <a class="chip-more" href="../hoa-commercial/" data-chip="hoa"><i><img src="../img/rail/chip-hoa.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg></i><span>HOA</span></a>
       <a class="chip-all" href="../#services" data-chip="all"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></i><span>All 8</span></a>
     </nav></div>
+    <!-- 2026-12-12 (Harrison: "you go to all 8 and you go back home, which has no effect"): on phones "All 8" opens the row into 2 rows (all 8 + Close) instead of jumping to the home row, which phones never show. Tablets show all 8 already; computers keep the link. -->
+    <script>(() => { const all = document.querySelector('.svc-chips .chip-all'); if (!all) return; const mq = matchMedia('(max-width: 767px)'), r = document.documentElement, lbl = all.querySelector('span');
+      const set = on => { r.classList.toggle('chips-open', on); all.setAttribute('aria-expanded', on ? 'true' : 'false'); lbl.textContent = on ? 'Close' : 'All 8'; };
+      all.setAttribute('aria-expanded', 'false');
+      all.addEventListener('click', e => { if (!mq.matches) return; e.preventDefault(); set(!r.classList.contains('chips-open')); });
+      document.addEventListener('click', e => { if (r.classList.contains('chips-open') && !e.target.closest('.svc-chips')) set(false); });
+      let y0 = scrollY; addEventListener('scroll', () => { if (!r.classList.contains('chips-open')) { y0 = scrollY; return; } if (Math.abs(scrollY - y0) > 60) set(false); }, { passive: true });
+    })();</script>
     <!-- phone + tablet menu. 2026-11-14 (Harrison: "the menu bar sucks cant scroll see y gng our work etc... if you feel better putting on the side do that"):
          it slides in from the right side, under the header.
          Round 2 (Harrison: "only put what's necessary in the menu"; team check: Alex, Cardone, Customer Care, Charlie): pages only, the services ride in the chip row above.
@@ -384,6 +393,7 @@
             <li><a href="../fall-cleanup/">Fall cleanups</a></li>
             <li><a href="../spring-cleanup/">Spring cleanups</a></li>
             <li><a href="../mulch-beds/">Mulch, beds and bushes</a></li>
+            <li><a href="../bush-trimming/">Bush trimming</a></li>
             <li><a href="../yard-design/">Planting and bed refresh</a></li>
             <li><a href="../aeration-fertilizer/">Aeration and fertilizer</a></li>
             <li><a href="../hoa-commercial/">HOA and commercial</a></li>
@@ -451,16 +461,19 @@
   (() => {
     const seg = location.pathname.split('/').filter(Boolean)[0] || 'home';
     if (/^(thank-you|soil-check|your-year|yard-score|join-the-crew|winter-walk)$/.test(seg)) return;
-    const byPage = { 'lawn-mowing': 'MOW', 'five-before-we-drive': 'MOW', 'mulch-beds': 'MULCH', 'yard-design': 'PLANT', 'aeration-fertilizer': 'AERATE', 'fall-cleanup': 'LEAVES', 'leaves': 'LEAVES', 'spring-cleanup': 'SPRING', 'hoa-commercial': 'BID', 'hoa-commercial-summit-county': 'BID', 'hoa-commercial-brecksville-broadview-heights': 'BID', 'hoa-commercial-akron': 'BID', 'hoa-commercial-plan': 'BID', 'lawn-mowing-broadview-heights-oh': 'MOW', 'mulch-beds-broadview-heights-oh': 'MULCH', 'lawn-mowing-akron-oh': 'MOW', 'mulch-beds-akron-oh': 'MULCH', 'lawn-mowing-brecksville-oh': 'MOW', 'mulch-beds-brecksville-oh': 'MULCH', 'season-pass': 'SEASON' };
+    const byPage = { 'lawn-mowing': 'MOW', 'five-before-we-drive': 'MOW', 'mulch-beds': 'MULCH', 'bush-trimming': 'BUSHES', 'yard-design': 'PLANT', 'aeration-fertilizer': 'AERATE', 'fall-cleanup': 'LEAVES', 'leaves': 'LEAVES', 'spring-cleanup': 'SPRING', 'hoa-commercial': 'BID', 'hoa-commercial-summit-county': 'BID', 'hoa-commercial-brecksville-broadview-heights': 'BID', 'hoa-commercial-akron': 'BID', 'hoa-commercial-plan': 'BID', 'lawn-mowing-broadview-heights-oh': 'MOW', 'mulch-beds-broadview-heights-oh': 'MULCH', 'lawn-mowing-akron-oh': 'MOW', 'mulch-beds-akron-oh': 'MULCH', 'lawn-mowing-brecksville-oh': 'MOW', 'mulch-beds-brecksville-oh': 'MULCH', 'season-pass': 'SEASON' };
     const byNeed = { mowing: 'MOW', mulch: 'MULCH', design: 'PLANT', aeration: 'AERATE', leaves: 'LEAVES', spring: 'SPRING', hoa: 'BID', season2027: 'SEASON' };
     const sms = w => 'sms:+14406679642?&body=' + encodeURIComponent(w + (w === 'BID' ? ' the property address is ' : ' my address is '));
     const pageWord = byPage[seg] || 'PLAN';
-    document.querySelectorAll('a[href="sms:+14406679642"]').forEach(a => { a.href = sms(pageWord); });
+    // 2026-12-12 (Harrison: "someone's just going to feel like, I don't know, insecure or like unsafe just straight up texting me their address"): plain Text links open an empty text again. No address line filled in.
+    // document.querySelectorAll('a[href="sms:+14406679642"]').forEach(a => { a.href = sms(pageWord); });
     if (!matchMedia('(hover: none) and (pointer: coarse)').matches) return;
     document.querySelectorAll('a[href*="#plan-form"]').forEach(a => {
       const h = a.getAttribute('href') || ''; if (/[?&]ref=/.test(h)) return;
       const need = (h.match(/[?&]need=([a-z0-9]+)/) || [])[1];
-      a.href = sms(byNeed[need] || pageWord); a.setAttribute('data-ask-text', byNeed[need] || pageWord);
+      // 2026-12-12: phones go to the build-your-own plan page instead of a pre-filled text (HOA pages to the HOA builder). Computers keep the form on the page.
+      const w = byNeed[need] || pageWord;
+      a.href = (w === 'BID' ? '/hoa-commercial-plan/' : '/free-yard-plan/') + '?src=' + encodeURIComponent((need || seg) + '-phone');
     });
   })();
   // 2026-10-31: when the bar's main button already texts us (Text LEAVES, Text Harrison), hide the second Text button.

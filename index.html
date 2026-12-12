@@ -75,7 +75,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="G'N'G" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />  <!-- 2026-12-02: Dec 1 has passed, so the mower photo is preloaded straight. The date switch made phones fetch the header photo twice. --><link rel="preload" as="image" media="(max-width: 767px)" href="img/home-phone-farmhouse.jpg" imagesrcset="img/ph/home-phone-farmhouse.jpg 540w, img/home-phone-farmhouse.jpg 720w" imagesizes="100vw" fetchpriority="high" /><link rel="preload" as="image" media="(min-width: 768px)" href="img/gbp-mower-stripes.jpg" imagesrcset="img/ph/gbp-mower-stripes.jpg 576w, img/sm/gbp-mower-stripes.jpg 900w, img/md/gbp-mower-stripes.jpg 1200w, img/gbp-mower-stripes.jpg 1600w" imagesizes="(max-width: 767px) 75vw, 100vw" fetchpriority="high" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />  <!-- 2026-12-02: Dec 1 has passed, so the mower photo is preloaded straight. The date switch made phones fetch the header photo twice. --><link rel="preload" as="image" media="(max-width: 767px)" href="img/home-phone-band.jpg" imagesrcset="img/ph/home-phone-band.jpg 540w, img/home-phone-band.jpg 720w" imagesizes="100vw" fetchpriority="high" /><link rel="preload" as="image" media="(min-width: 768px)" href="img/gbp-mower-stripes.jpg" imagesrcset="img/ph/gbp-mower-stripes.jpg 576w, img/sm/gbp-mower-stripes.jpg 900w, img/md/gbp-mower-stripes.jpg 1200w, img/gbp-mower-stripes.jpg 1600w" imagesizes="(max-width: 767px) 75vw, 100vw" fetchpriority="high" />
   
   
   <link rel="preload" href="fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -593,6 +593,10 @@
     }
     .call-bar a { justify-content: center; padding: 14px 10px; font-size: 16px; }
     @media (min-width: 900px) { .call-bar { display: none; } }
+    /* 2026-12-12 (Harrison on the phone home page: the pop-up "Get my yard plan... with the call button. I don't really care for that"):
+       the bar that slides up from the bottom is off on the HOME page only. Every home section now ends in its own Get my yard plan button,
+       and the header keeps Call + Menu. Other pages keep the bar. Undo: delete this line. */
+    .call-bar { display: none !important; }
 
     /* ---------- reveal ---------- */
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); }
@@ -1500,6 +1504,9 @@
     @media (max-width: 767px) { .hero-copy[data-season="fall"] .trust li:nth-child(2) { display: flex; } .hero-copy[data-season="fall"] .trust { gap: 6px 16px; } }
     /* his rhyme under the yard plan heading */
     .plan-rhyme { margin-top: var(--s3); font-size: 18px; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,.92); }
+    /* 2026-12-12: one main button at the end of every home section (Harrison: "Everything is going to have a button") */
+    .sec-cta { display: flex; justify-content: center; margin: var(--s6) 0 0; }
+    .plan-worry { margin-top: 6px; font-size: 16px; font-weight: 500; line-height: 1.4; color: rgba(255,255,255,.82); text-wrap: balance; }
     /* REVIEWS that stay still: the Google score with its star bars, then three whole reviews. Same sticker look as the cards (thick outline, hard shadow). */
     .rv-sum { display: flex; align-items: center; gap: var(--s8); max-width: 560px; margin: var(--s8) auto 0; padding: var(--s6); background: #fff; color: #202124; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 7px 7px 0 var(--ink); }
     .rv-score { flex: none; display: grid; justify-items: center; gap: 6px; text-align: center; }
@@ -1672,6 +1679,7 @@
               <a href="../fall-cleanup/"><span>Fall cleanups<small>A photo every visit</small></span></a>
               <a href="../spring-cleanup/"><span>Spring cleanups<small>Ready before your first mow</small></span></a>
               <a href="../mulch-beds/"><span>Mulch, beds and bushes<small>Weeds out, fresh mulch, sharp edge</small></span></a>
+              <a href="../bush-trimming/"><span>Bush trimming<small class="draft">Every bush shaped, every clipping picked up</small></span></a>
               <a href="../yard-design/"><span>Planting and bed refresh<small>The right plant in the right spot</small></span></a>
               <a href="../aeration-fertilizer/"><span>Aeration and fertilizer<small>Try the screwdriver test</small></span></a>
               <!-- 2026-10-15: Soil Check page (noindex, so it is only reachable from links like this one and Harrison's texts) -->
@@ -1726,12 +1734,20 @@
       <a href="../lawn-mowing/" data-chip="mowing"><i><img src="./img/rail/chip-mowing.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13l1-5H6z"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><path d="M17 10l3-6"/></svg></i><span>Mowing</span></a>
       <a class="chip-more" href="../spring-cleanup/" data-chip="spring"><i><img src="./img/rail/chip-spring.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 15 9"/><path d="M12 6l6 6M13.5 4.5 12 6M15.5 6.5 14 8M17.5 8.5 16 10M19.5 10.5 18 12"/></svg></i><span>Spring</span></a>
       <a href="../mulch-beds/" data-chip="mulch"><i><img src="./img/rail/chip-mulch.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20l-5-8-3 3-3-5-5 6z"/><path d="M8 16h.01M12 15h.01M15 17h.01"/></svg></i><span>Mulch</span></a>
-      <a href="../mulch-beds/?src=chip-trim" data-chip="trimming"><i><img src="./img/rail/chip-trimming.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></i><span>Trimming</span></a>
+      <a href="../bush-trimming/" data-chip="trimming"><i><img src="./img/rail/chip-trimming.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></i><span>Trimming</span></a>
       <a href="../aeration-fertilizer/" data-chip="aeration"><i><img src="./img/rail/chip-aeration.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></i><span>Aeration</span></a>
       <a class="chip-more" href="../yard-design/" data-chip="planting"><i><img src="./img/rail/chip-planting.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M12 16v5M7 21h10"/></svg></i><span>Planting</span></a>
       <a class="chip-more" href="../hoa-commercial/" data-chip="hoa"><i><img src="./img/rail/chip-hoa.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg></i><span>HOA</span></a>
       <a class="chip-all" href="./#services" data-chip="all"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></i><span>All 8</span></a>
     </nav></div>
+    <!-- 2026-12-12 (Harrison: "you go to all 8 and you go back home, which has no effect"): on phones "All 8" opens the row into 2 rows (all 8 + Close) instead of jumping to the home row, which phones never show. Tablets show all 8 already; computers keep the link. -->
+    <script>(() => { const all = document.querySelector('.svc-chips .chip-all'); if (!all) return; const mq = matchMedia('(max-width: 767px)'), r = document.documentElement, lbl = all.querySelector('span');
+      const set = on => { r.classList.toggle('chips-open', on); all.setAttribute('aria-expanded', on ? 'true' : 'false'); lbl.textContent = on ? 'Close' : 'All 8'; };
+      all.setAttribute('aria-expanded', 'false');
+      all.addEventListener('click', e => { if (!mq.matches) return; e.preventDefault(); set(!r.classList.contains('chips-open')); });
+      document.addEventListener('click', e => { if (r.classList.contains('chips-open') && !e.target.closest('.svc-chips')) set(false); });
+      let y0 = scrollY; addEventListener('scroll', () => { if (!r.classList.contains('chips-open')) { y0 = scrollY; return; } if (Math.abs(scrollY - y0) > 60) set(false); }, { passive: true });
+    })();</script>
     <!-- phone + tablet menu. 2026-11-14 (Harrison: "the menu bar sucks cant scroll see y gng our work etc... if you feel better putting on the side do that"):
          it slides in from the right side, under the header.
          Round 2 (Harrison: "only put what's necessary in the menu"; team check: Alex, Cardone, Customer Care, Charlie): pages only, the services ride in the chip row above.
@@ -1789,7 +1805,7 @@
         <a href="../lawn-mowing/?src=home-rail"><img src="img/rail/mowing.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13l1-5H6z"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><path d="M17 10l3-6"/></svg>Mowing</span></a>
         <a href="../mulch-beds/?src=home-rail"><img src="img/rail/mulch.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20l-5-8-3 3-3-5-5 6z"/><path d="M8 16h.01M12 15h.01M15 17h.01"/></svg>Mulch</span></a>
         <!-- 2026-11-13 evening (Harrison: "bush trimming... that's one of our services, it should be in there"). Photo = gallery-21 (round boxwoods, Revere "R" sign in the middle; Harrison picked it over gbp-hedge). -->
-        <a href="../mulch-beds/?src=home-rail-trim"><img src="img/rail/trimming.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Bush trimming</span></a>
+        <a href="../bush-trimming/?src=home-rail-trim"><img src="img/rail/trimming.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Bush trimming</span></a>
         <a href="../aeration-fertilizer/?src=home-rail"><img src="img/rail/aeration.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Aeration</span></a>
         <a href="../yard-design/?src=home-rail"><img src="img/rail/planting.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M12 16v5M7 21h10"/></svg>Planting</span></a>
         <a class="rail-hoa" href="../hoa-commercial/?src=home-rail"><img src="img/rail/hoa.jpg" width="100" height="118" alt="" decoding="async" fetchpriority="low" /><span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg>HOA</span></a>
@@ -1824,7 +1840,8 @@
     <span class="nl-presell-go">Get my yard plan <span aria-hidden="true">&rarr;</span></span>
   </a>
 </aside>
-<script>(function(){ if (new Date() >= new Date(2026, 11, 24)) { var b = document.querySelector('.nl-presell'); if (b) b.remove(); } })();</script>
+<!-- 2026-12-12 (Harrison: free aeration gone after Dec 23, then "just put the spring to fall plan"; his words "One call does it all... don't have to worry about your yard all season"). Was: the bar was removed Dec 24. Now it stays and only the words change. Preview the Dec 24 look with ?presell=after. Draft. -->
+<script>(function(){ if (new Date() >= new Date(2026, 11, 24) || /presell=after/.test(location.search)) { var t = document.querySelector('.nl-presell-txt'); if (t) t.innerHTML = 'One call does it all. <small>You don’t have to worry about your yard all season.</small>'; } })();</script>
 
   <main id="top">
     <!-- 2026-10-31: the Double Pass strip (expired 10/31) and the leaf strip came out; the top bar is the one banner now (save-5% removed 2026-11-13). -->
@@ -1842,7 +1859,8 @@
           <!-- 2026-11-11: phones get the tall still (frame 1 of broll-home-leaf-tall, cut from the 4K clip). The Dec 1 script below points the <source> at the mowing still (frame 1 of broll-home-tall). -->
           <picture>
           <!-- 2026-12-07 (Harrison asked for a better header picture): phones get the white farmhouse with the checkerboard stripes (stripes-farmhouse, cut to the band shape). -->
-          <source media="(max-width: 767px)" srcset="img/ph/home-phone-farmhouse.jpg 540w, img/home-phone-farmhouse.jpg 720w" sizes="100vw" width="720" height="702" />
+          <!-- 2026-12-12 (Harrison: "I particularly don't really like how it looks on the home screen based off of just that one picture. If we can go back to the B-roll"): phones get frame 1 of broll-home-band (the orange-shirt crew member), and the loop fades in over it after load. -->
+          <source media="(max-width: 767px)" srcset="img/ph/home-phone-band.jpg 540w, img/home-phone-band.jpg 720w" sizes="100vw" width="720" height="720" />
           <img width="1280" height="720" src="img/gbp-mower-stripes.jpg" srcset="img/ph/gbp-mower-stripes.jpg 576w, img/sm/gbp-mower-stripes.jpg 900w, img/md/gbp-mower-stripes.jpg 1200w, img/gbp-mower-stripes.jpg 1600w" sizes="(max-width: 767px) 75vw, 100vw" alt="" fetchpriority="high" onload="this.classList.add('ld')" style="--pos: 70% 55%" />
           </picture>
           <script>
@@ -1946,6 +1964,8 @@
           <h2><span>What does your yard need this year?</span> <b class="draft">We write out your whole year<span class="dot">.</span></b></h2>
           <!-- 2026-11-13 night: his rhyme (11/12: "One call does it all, spring to fall"). The lime offer card in the top row lands here. -->
           <p class="plan-rhyme draft">One call does it all.</p>
+          <!-- 2026-12-12 (Harrison: "don't have to worry about your yard all season"). Draft. -->
+          <p class="plan-worry draft">You don't have to worry about your yard all season.</p>
           <!-- 2026-11-13 late (grader leftover 1, Harrison: "I like them"): the second Text LEAVES button that sat here came out. The header keeps the one Text LEAVES. -->
 
         </div>
@@ -2110,30 +2130,16 @@
             </div>
           </figure>
         </div>
-        <div class="rv-three">
-          <article class="gshot reveal">
-            <header><span class="av" style="background:#1a73e8" aria-hidden="true">J</span>
-              <span class="who"><b>Jacquelyn G.</b><span>Google review</span></span><svg class="glogo" width="22" height="22" aria-label="Google review"><use href="#g-logo"/></svg></header>
-            <div class="rate" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p>Harrison and his crew are doing a fantastic job of mowing our lawn! He is <mark class="hl">very prompt when responding</mark> to any questions and <mark class="hl">checks in with me</mark> to make sure I’m pleased with his work. Wonderful!</p>
-          </article>
-          <article class="gshot reveal">
-            <header><span class="av" style="background:#188038" aria-hidden="true">D</span>
-              <span class="who"><b>Donovan J.</b><span>Google review</span></span><svg class="glogo" width="22" height="22" aria-label="Google review"><use href="#g-logo"/></svg></header>
-            <div class="rate" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p>Absolutely phenomenal job on my front and back yards. They made sure to take the details serious and <mark class="hl">not miss any little edging</mark> or anything. I was very impressed and will be calling with them again!</p>
-          </article>
-          <article class="gshot reveal">
-            <header><span class="av" style="background:#9334e6" aria-hidden="true">S</span>
-              <span class="who"><b>Sharon M.</b><span>Google review</span></span><svg class="glogo" width="22" height="22" aria-label="Google review"><use href="#g-logo"/></svg></header>
-            <div class="rate" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p>Grass ‘n’ Gardens <mark class="hl">mulched my flower beds and they look amazing</mark>. Super friendly, speedy, efficient and at a great price! <mark class="hl">Arrived on time</mark> and were very professional. I highly recommend this group of young specialists!!</p>
-          </article>
-        </div>
+        <!-- 2026-12-12 (Harrison: "have the reviews scroll right to left how we had previously instead of keep scrolling down"): the 3 still cards (1,500px tall on a phone) are out.
+             One row slides right to left (the REVIEW ROWS script below, data-dir -1), full width. Swipe or drag it; a mouse over it holds it still; tap a card for the whole review (REVIEW ZOOM in reviews.js).
+             Order: Jacquelyn G., Donovan J., Sharon M. first, then every review with key lines. Words are word for word from reviews.js. -->
       </div>
-
+      <div class="rv-rows" aria-label="Google reviews">
+        <div class="rv-track" data-dir="-1" data-first="Jacquelyn G.|Donovan J.|Sharon M."></div>
+      </div>
       <div class="wrap more">
-        <a class="btn btn-dark" href="../why-gng/">Why customers pick us
+        <!-- 2026-12-12 (Harrison: "Everything is going to have a button"): the main button ends every home section. Was "Why customers pick us" (btn-dark to ../why-gng/; the Five section still links there). -->
+        <a class="btn btn-lime" href="#plan-form">Get my yard plan
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <!-- 2026-10-07: opens the reviews list on Google for anyone (Harrison's own link only works signed in to his account) -->
         <a class="btn btn-ghost" href="https://www.google.com/search?q=Grass+%27n%27+Gardens&amp;kgmid=/g/11z2hh7ltb#lrd=0x8e901f29245b6c0d:0xf27d7415d03a3dd8,1,,,," target="_blank" rel="noopener">See all 67 on Google
@@ -2169,6 +2175,7 @@
           <li>No clumps</li>
         </ol>
         <p class="rem reveal d1"><b>Miss one?</b> Text us. We're back the next day, <span class="draft">and <mark class="hl">you don't pay for that visit.</mark></span> <a href="../why-gng/#compare">See how we stack up</a></p>
+        <p class="sec-cta reveal d1"><a class="btn btn-lime" href="#plan-form">Get my yard plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </section>
 
@@ -2199,6 +2206,7 @@
           </details>
         </div>
         <p class="faq-more reveal d2">More questions? <a href="../faq/">See all of them</a></p>
+        <p class="sec-cta reveal d2"><a class="btn btn-lime" href="#plan-form">Get my yard plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </section>
 
@@ -2238,6 +2246,7 @@
           <p class="area-line">We also come out to<br class="br-ph" /> <a href="../bath-oh/">Bath</a>, Hinckley and <a href="../granger-oh/">Granger</a>.
             <span class="area-hoa">HOA or business? <a href="../hoa-commercial/">See what our bid includes</a></span></p>
         </div>
+        <p class="sec-cta reveal"><a class="btn btn-lime" href="#plan-form">Get my yard plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </section>
   </main>
@@ -2274,7 +2283,7 @@
     // 2026-11-13 late: 768-959 wide (tablets, half-width browser windows) plays the wide loop too. Only phones from Dec 1 keep the photo (no tall mowing loop yet).
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // 2026-11-20: phones from Dec 1 play broll-home-tall (was: the photo, no loop)
     var c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
-    if (ph) return; // 2026-12-02 (Harrison: "I rather go back to the images to improve speed"): phones keep the still, no B-roll video. Computers and tablets still play the wide loop.
+    // 2026-12-02 phones went to the still for speed. 2026-12-12 (Harrison: "If we can go back to the B-roll"): phones play broll-home-band again, after load, so the still stays the first big paint.
     var box = document.querySelector('.hero .hero-photo'); if (!box) return;
     var go = function () {
       var v = document.createElement('video');
@@ -2286,6 +2295,7 @@
       /* 2026-11-11: each file name is written out whole. gng-deploy-copy.ps1 only finds whole '...video/x.mp4' strings; built in pieces, the tall loop was left out of the repo copy. */
       // 2026-11-11 night (Harrison: "only the best quality B-roll"): computers whose header is over 1400 real pixels wide get the 1080p cut (-xl), unless the link reports slow. Others keep the 720p cut.
       var big = box.getBoundingClientRect().width * (devicePixelRatio || 1) > 1400 && (!(c.downlink && c.downlink < 6) || /[?&]xl=1/.test(location.search)); // ?xl=1 forces it (the headless test browser guesses 1.55 Mbps) // 3, not 8: Chrome's speed guess read under 8 on a fast link and held the sharp cut back (tested 11/11) // 2026-11-12: 6, not 3. The 1080p cut needs about 5.7 Mbps; on a 5 Mbps link it stopped and started 7 times in 10 seconds (desk-scan -Mbps 5)
+      if (ph) { v.src = (c.downlink && c.downlink < 5) ? './video/broll-home-band-sm.mp4' : './video/broll-home-band-lg.mp4'; } else // phones: square cut for the picture band (lg 720, sm 540 on slower links)
       v.src = !fall ? (big ? './video/broll-home-wide-xl.mp4' : './video/broll-home-wide-lg.mp4') : (big ? './video/broll-home-leaf-wide-xl.mp4' : './video/broll-home-leaf-wide-lg.mp4');
       v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true });
       /* 2026-11-12: safety net for the 1080p cut. If it stops to buffer twice before it has fully downloaded, the link is too slow for it (Safari reports no link speed at all), so swap to the 720p cut at the same spot. The still shows for the moment in between. */
@@ -2333,6 +2343,7 @@
             <li><a href="../fall-cleanup/">Fall cleanups</a></li>
             <li><a href="../spring-cleanup/">Spring cleanups</a></li>
             <li><a href="../mulch-beds/">Mulch, beds and bushes</a></li>
+            <li><a href="../bush-trimming/">Bush trimming</a></li>
             <li><a href="../yard-design/">Planting and bed refresh</a></li>
             <li><a href="../aeration-fertilizer/">Aeration and fertilizer</a></li>
             <li><a href="../hoa-commercial/">HOA and commercial</a></li>
@@ -2400,16 +2411,19 @@
   (() => {
     const seg = location.pathname.split('/').filter(Boolean)[0] || 'home';
     if (/^(thank-you|soil-check|your-year|yard-score|join-the-crew|winter-walk)$/.test(seg)) return;
-    const byPage = { 'lawn-mowing': 'MOW', 'five-before-we-drive': 'MOW', 'mulch-beds': 'MULCH', 'yard-design': 'PLANT', 'aeration-fertilizer': 'AERATE', 'fall-cleanup': 'LEAVES', 'leaves': 'LEAVES', 'spring-cleanup': 'SPRING', 'hoa-commercial': 'BID', 'hoa-commercial-summit-county': 'BID', 'hoa-commercial-brecksville-broadview-heights': 'BID', 'hoa-commercial-akron': 'BID', 'hoa-commercial-plan': 'BID', 'lawn-mowing-broadview-heights-oh': 'MOW', 'mulch-beds-broadview-heights-oh': 'MULCH', 'lawn-mowing-akron-oh': 'MOW', 'mulch-beds-akron-oh': 'MULCH', 'lawn-mowing-brecksville-oh': 'MOW', 'mulch-beds-brecksville-oh': 'MULCH', 'season-pass': 'SEASON' };
+    const byPage = { 'lawn-mowing': 'MOW', 'five-before-we-drive': 'MOW', 'mulch-beds': 'MULCH', 'bush-trimming': 'BUSHES', 'yard-design': 'PLANT', 'aeration-fertilizer': 'AERATE', 'fall-cleanup': 'LEAVES', 'leaves': 'LEAVES', 'spring-cleanup': 'SPRING', 'hoa-commercial': 'BID', 'hoa-commercial-summit-county': 'BID', 'hoa-commercial-brecksville-broadview-heights': 'BID', 'hoa-commercial-akron': 'BID', 'hoa-commercial-plan': 'BID', 'lawn-mowing-broadview-heights-oh': 'MOW', 'mulch-beds-broadview-heights-oh': 'MULCH', 'lawn-mowing-akron-oh': 'MOW', 'mulch-beds-akron-oh': 'MULCH', 'lawn-mowing-brecksville-oh': 'MOW', 'mulch-beds-brecksville-oh': 'MULCH', 'season-pass': 'SEASON' };
     const byNeed = { mowing: 'MOW', mulch: 'MULCH', design: 'PLANT', aeration: 'AERATE', leaves: 'LEAVES', spring: 'SPRING', hoa: 'BID', season2027: 'SEASON' };
     const sms = w => 'sms:+14406679642?&body=' + encodeURIComponent(w + (w === 'BID' ? ' the property address is ' : ' my address is '));
     const pageWord = byPage[seg] || 'PLAN';
-    document.querySelectorAll('a[href="sms:+14406679642"]').forEach(a => { a.href = sms(pageWord); });
+    // 2026-12-12 (Harrison: "someone's just going to feel like, I don't know, insecure or like unsafe just straight up texting me their address"): plain Text links open an empty text again. No address line filled in.
+    // document.querySelectorAll('a[href="sms:+14406679642"]').forEach(a => { a.href = sms(pageWord); });
     if (!matchMedia('(hover: none) and (pointer: coarse)').matches) return;
     document.querySelectorAll('a[href*="#plan-form"]').forEach(a => {
       const h = a.getAttribute('href') || ''; if (/[?&]ref=/.test(h)) return;
       const need = (h.match(/[?&]need=([a-z0-9]+)/) || [])[1];
-      a.href = sms(byNeed[need] || pageWord); a.setAttribute('data-ask-text', byNeed[need] || pageWord);
+      // 2026-12-12: phones go to the build-your-own plan page instead of a pre-filled text (HOA pages to the HOA builder). Computers keep the form on the page.
+      const w = byNeed[need] || pageWord;
+      a.href = (w === 'BID' ? '/hoa-commercial-plan/' : '/free-yard-plan/') + '?src=' + encodeURIComponent((need || seg) + '-phone');
     });
   })();
   // 2026-10-31: when the bar's main button already texts us (Text LEAVES, Text Harrison), hide the second Text button.
@@ -2482,7 +2496,11 @@
       if (!tracks.length) return;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       tracks.forEach((t, r) => {
-        const mine = reviews.map((rv, i) => [rv, i]).filter(([rv]) => rv[0] !== 'Katie E.').filter(([, i]) => i % tracks.length === r).slice(0, matchMedia('(max-width: 767px)').matches ? 6 : 99); // Katie E. is pinned above the rows
+        let mine = reviews.map((rv, i) => [rv, i]).filter(([, i]) => i % tracks.length === r);
+        // 2026-12-12: one row. data-first names lead, then reviews with key lines (GNG_REVIEW_POINTS), then the rest. Phones get 10 cards.
+        const first = (t.dataset.first || '').split('|').filter(Boolean), pts = window.GNG_REVIEW_POINTS || {};
+        const rank = ([rv]) => { const f = first.indexOf(rv[0]); return f >= 0 ? f : (pts[rv[0]] ? 100 : 200); };
+        mine = mine.map((m, k) => [m, k]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(([m]) => m).slice(0, matchMedia('(max-width: 767px)').matches ? 10 : 99);
         const set = mine.map(([rv, i]) => card(rv, i)).join('');
         t.innerHTML = reduced ? set : set + `<div class="rv-copy" aria-hidden="true">${set}</div>`;
       });

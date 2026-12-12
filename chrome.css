@@ -700,7 +700,7 @@ html:not(#_) .facts li:has(> span) > svg { position: absolute; left: 14px; top: 
 .partners-track { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
 .partners-track a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; text-decoration: none; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 700; font-size: 16px; white-space: nowrap; border-radius: 8px; transition: text-shadow .25s; }
 .partners-track a:hover, .partners-track a:focus-visible { text-shadow: 0 0 6px rgba(255,255,255,.9); }
-.partners-track img { height: 28px; width: auto; display: block; }
+.partners-track img { height: 34px; width: auto; display: block; }
 .partners-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--pine, #1d4a22); color: #fff; font-size: 14px; }
 /* 3+ partners: the list doubles and rolls right to left; hover or focus pauses it */
 .partners.roll .partners-in { justify-content: flex-start; padding-right: 0; }
@@ -810,3 +810,36 @@ html:not(#_) .facts li:has(> span) > svg { position: absolute; left: 14px; top: 
 @media (max-width: 767px) { html:not(#_) .svc-chips a { flex: 1 1 auto; } }
 /* the "2027" drop's label is a span inside a span; without this it sat 4px lower than the other labels (checked 12/9 with the pre-sell band taken off) */
 @media (min-width: 1180px) { html:not(#_) .hero-rail .rail-offer span span { padding: 0; min-height: 0; } }
+
+/* 2026-12-12 ALL 8 (phones): "All 8" opens the chip row into 2 rows of 5 (all 8 services + Close). Script in _partials/header.html. */
+@media (max-width: 767px) {
+  html.chips-open:not(#_) .svc-wrap { overflow: visible; }
+  html.chips-open:not(#_) .svc-chips { height: auto; flex-wrap: wrap; justify-content: flex-start; gap: 10px 0; padding-left: 4px; padding-right: 4px; padding-top: 8px; padding-bottom: 10px; }
+  html.chips-open:not(#_) .svc-chips a { flex: 0 0 20%; }
+  html.chips-open:not(#_) .svc-chips .chip-more { display: flex; }
+}
+
+/* 2026-12-12 SERVICE ROW SPACING, phones (Harrison: "Everything is stacked on each other and looks like shit... You need proper spacing").
+   Six drops did not fit 390px ("Trimming" touched "Aeration", drops sat on the header line). Now 5 even cells: Mowing, Mulch, Trimming,
+   Aeration, All 8. Leaves lives in the All 8 list on every page (put it back on the row next September). More air above the drops, between drop and word, and between the 2 open rows.
+   Undo: delete this block. */
+@media (max-width: 767px) {
+  html:not(#_) { --chips-h: 94px; }
+  html:not(#_) section[id] { scroll-margin-top: 178px; }
+  html:not(#_) .svc-chips a[data-chip="leaves"] { display: none; } /* every page; put Leaves back on the row next September */
+  html.chips-open:not(#_) .svc-chips a[data-chip="leaves"] { display: flex; }
+  html:not(#_) .svc-chips { justify-content: space-evenly; padding-top: 8px; padding-bottom: 10px; }
+  html:not(#_) .svc-chips a { flex: 1 1 0; gap: 6px; }
+  html:not(#_) .svc-chips span { letter-spacing: 0; }
+  html.chips-open:not(#_) .svc-chips { gap: 18px 0; padding-top: 14px; padding-bottom: 16px; }
+}
+
+/* 2026-12-12 PROUD PARTNERS LETTERING (Harrison: "I don't like the lettering of proud partners... I want it to be more fun, more like G'N'G...
+   based off of our logo, how we have on all of our brand assets"). The label now uses the logo lettering (Alfa Slab italic, white fill,
+   pine outline, forest offset), small. His call overrides the "no Alfa below 32px" rule for this one label. Her logo links to her site.
+   Undo: delete this block. */
+html:not(#_) .partners-in { min-height: 56px; gap: 20px; }
+html:not(#_) .partners-lbl { margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-style: italic; font-synthesis: style; font-size: 24px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; color: #fff; -webkit-text-stroke: .1em var(--pine, #1d4a22); paint-order: stroke fill; text-shadow: .05em .06em 0 var(--forest, #307537); padding: 2px 4px 4px 0; }
+html:not(#_) .partners-track a:hover, html:not(#_) .partners-track a:focus-visible { text-shadow: none; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
+html:not(#_) .partners-track a:focus-visible { outline: 3px solid var(--pine, #1d4a22); outline-offset: 3px; }
+@media (max-width: 767px) { html:not(#_) .partners-in { min-height: 52px; gap: 14px; } html:not(#_) .partners-lbl { font-size: 20px; } }

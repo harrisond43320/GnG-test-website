@@ -357,6 +357,7 @@
             <li><a href="../fall-cleanup/">Fall cleanups</a></li>
             <li><a href="../spring-cleanup/">Spring cleanups</a></li>
             <li><a href="../mulch-beds/">Mulch, beds and bushes</a></li>
+            <li><a href="../bush-trimming/">Bush trimming</a></li>
             <li><a href="../yard-design/">Planting and bed refresh</a></li>
             <li><a href="../aeration-fertilizer/">Aeration and fertilizer</a></li>
             <li><a href="../hoa-commercial/">HOA and commercial</a></li>
@@ -424,16 +425,19 @@
   (() => {
     const seg = location.pathname.split('/').filter(Boolean)[0] || 'home';
     if (/^(thank-you|soil-check|your-year|yard-score|join-the-crew|winter-walk)$/.test(seg)) return;
-    const byPage = { 'lawn-mowing': 'MOW', 'five-before-we-drive': 'MOW', 'mulch-beds': 'MULCH', 'yard-design': 'PLANT', 'aeration-fertilizer': 'AERATE', 'fall-cleanup': 'LEAVES', 'leaves': 'LEAVES', 'spring-cleanup': 'SPRING', 'hoa-commercial': 'BID', 'hoa-commercial-summit-county': 'BID', 'hoa-commercial-brecksville-broadview-heights': 'BID', 'hoa-commercial-akron': 'BID', 'hoa-commercial-plan': 'BID', 'lawn-mowing-broadview-heights-oh': 'MOW', 'mulch-beds-broadview-heights-oh': 'MULCH', 'lawn-mowing-akron-oh': 'MOW', 'mulch-beds-akron-oh': 'MULCH', 'lawn-mowing-brecksville-oh': 'MOW', 'mulch-beds-brecksville-oh': 'MULCH', 'season-pass': 'SEASON' };
+    const byPage = { 'lawn-mowing': 'MOW', 'five-before-we-drive': 'MOW', 'mulch-beds': 'MULCH', 'bush-trimming': 'BUSHES', 'yard-design': 'PLANT', 'aeration-fertilizer': 'AERATE', 'fall-cleanup': 'LEAVES', 'leaves': 'LEAVES', 'spring-cleanup': 'SPRING', 'hoa-commercial': 'BID', 'hoa-commercial-summit-county': 'BID', 'hoa-commercial-brecksville-broadview-heights': 'BID', 'hoa-commercial-akron': 'BID', 'hoa-commercial-plan': 'BID', 'lawn-mowing-broadview-heights-oh': 'MOW', 'mulch-beds-broadview-heights-oh': 'MULCH', 'lawn-mowing-akron-oh': 'MOW', 'mulch-beds-akron-oh': 'MULCH', 'lawn-mowing-brecksville-oh': 'MOW', 'mulch-beds-brecksville-oh': 'MULCH', 'season-pass': 'SEASON' };
     const byNeed = { mowing: 'MOW', mulch: 'MULCH', design: 'PLANT', aeration: 'AERATE', leaves: 'LEAVES', spring: 'SPRING', hoa: 'BID', season2027: 'SEASON' };
     const sms = w => 'sms:+14406679642?&body=' + encodeURIComponent(w + (w === 'BID' ? ' the property address is ' : ' my address is '));
     const pageWord = byPage[seg] || 'PLAN';
-    document.querySelectorAll('a[href="sms:+14406679642"]').forEach(a => { a.href = sms(pageWord); });
+    // 2026-12-12 (Harrison: "someone's just going to feel like, I don't know, insecure or like unsafe just straight up texting me their address"): plain Text links open an empty text again. No address line filled in.
+    // document.querySelectorAll('a[href="sms:+14406679642"]').forEach(a => { a.href = sms(pageWord); });
     if (!matchMedia('(hover: none) and (pointer: coarse)').matches) return;
     document.querySelectorAll('a[href*="#plan-form"]').forEach(a => {
       const h = a.getAttribute('href') || ''; if (/[?&]ref=/.test(h)) return;
       const need = (h.match(/[?&]need=([a-z0-9]+)/) || [])[1];
-      a.href = sms(byNeed[need] || pageWord); a.setAttribute('data-ask-text', byNeed[need] || pageWord);
+      // 2026-12-12: phones go to the build-your-own plan page instead of a pre-filled text (HOA pages to the HOA builder). Computers keep the form on the page.
+      const w = byNeed[need] || pageWord;
+      a.href = (w === 'BID' ? '/hoa-commercial-plan/' : '/free-yard-plan/') + '?src=' + encodeURIComponent((need || seg) + '-phone');
     });
   })();
   // 2026-10-31: when the bar's main button already texts us (Text LEAVES, Text Harrison), hide the second Text button.
