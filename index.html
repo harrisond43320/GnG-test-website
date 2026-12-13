@@ -1977,8 +1977,12 @@
             <!-- 2026-11-13 later (Harrison: "I don't like my face in it... go back to my logo for the yard plan"). Logo back; face photo removed. Never put his face here. -->
             <img src="brand_assets/logos/mark-sm.png" alt="" width="52" height="52" loading="lazy" fetchpriority="low" />
             <div><h3>Get my yard plan</h3>
-            <p><b>Harrison texts you <mark class="hl nw">within 24 hours.</mark></b> <b class="draft">Guaranteed.</b> From his own phone.</p></div>
+            <p><b>Harrison texts you <mark class="hl nw">within 24 hours.</mark></b> <b class="draft">Guaranteed.</b> From his own phone.</p>
+            </div>
           </div>
+          <!-- 2026-12-13 (Harrison: "do 1 2 3", conversion item 2): the Dec deal at the form, full card width under the head. Same words as the pre-sell band. Goes away by itself on Dec 24. Draft. -->
+          <p class="form-deal draft" data-deal>Sign by Dec 23 and we add fall aeration free.</p>
+          <script>if (new Date() >= new Date(2026, 11, 24)) { var fd = document.querySelector('[data-deal]'); if (fd) fd.remove(); }</script>
           <form class="lead-form" novalidate>
             <!-- 2026-10-07 (night): ONE QUESTION AT A TIME (Harrison: "I really like that"). Same fields, 3 short steps:
                  1 what you need, 2 where the yard is, 3 who you are. Research: step forms lift quote requests ~12%
@@ -2053,6 +2057,8 @@
             <div class="fstep-nav"><button class="fstep-back" type="button" data-fstep-back>Back</button>
               <button class="btn btn-lime" type="submit"><span data-send-word>Send to Harrison</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+            <!-- 2026-12-13 (conversion item 2): the quit-any-day promise was nowhere near the form. Draft. -->
+            <p class="form-quit draft">You can quit any day.</p>
             <p class="form-how draft" data-how-app>This opens a text to Harrison with your answers filled in. Just hit send.</p>
             <p class="form-how draft" data-how-direct hidden>It goes straight to Harrison. He texts you back within 24 hours.</p>
             </div>
@@ -2949,7 +2955,7 @@
     const btn = document.querySelector('.menu-btn');
     const panel = document.getElementById('menu-panel');
     const setMenu = open => {
-      if (open) { const hd = panel.closest(".site-head"), cw = hd.querySelector(".svc-wrap"); hd.classList.remove("chips-away"); panel.style.top = Math.max(0, hd.getBoundingClientRect().bottom, cw && cw.offsetParent ? cw.getBoundingClientRect().bottom : 0) + "px"; } // 2026-11-14: side menu starts under the header + service chips
+      if (open) { const hd = panel.closest(".site-head"); hd.classList.remove("chips-away"); panel.style.top = Math.max(0, hd.getBoundingClientRect().bottom) + "px"; } // 2026-12-13: menu starts right under the logo bar, chips hide while open (same as site.js, chrome.css MENU CLEAN)
       btn.setAttribute('aria-expanded', open); panel.hidden = !open;
       btn.querySelector('.menu-word').textContent = open ? 'Close' : 'Menu';
     };

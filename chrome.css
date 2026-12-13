@@ -333,7 +333,7 @@ header.vid-hero .hero-wide-still { position: absolute; inset: 0; z-index: 0; wid
 header.vid-hero .hero-wide { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 header.vid-hero .hero-wide.on { opacity: 1; }
 @media (min-width: 960px) { header.vid-hero[data-broll-wide]::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, rgba(29,74,34,.9) 0%, rgba(29,74,34,.84) 40%, rgba(29,74,34,.58) 70%, rgba(29,74,34,.42) 100%); } }
+  background: linear-gradient(90deg, rgba(20,27,22,.9) 0%, rgba(20,27,22,.84) 40%, rgba(20,27,22,.58) 70%, rgba(20,27,22,.42) 100%); } } /* 2026-12-12 night: was pine rgba(29,74,34) */
 /* The wide still (each page sets it as the header background in its own style block, computers only) paints first and is the biggest
    paint at ~0.5s; the loop fades in over it at the same size, so the speed test does not count the loop as a new biggest paint. */
 @media (min-width: 960px) { header.vid-hero .hero-in, header.vid-hero .hero-copy { position: relative; z-index: 3; } header.vid-hero .hero-photo { z-index: 3; } }
@@ -843,3 +843,63 @@ html:not(#_) .partners-lbl { margin: 0; font-family: 'Alfa Slab One', serif; fon
 html:not(#_) .partners-track a:hover, html:not(#_) .partners-track a:focus-visible { text-shadow: none; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
 html:not(#_) .partners-track a:focus-visible { outline: 3px solid var(--pine, #1d4a22); outline-offset: 3px; }
 @media (max-width: 767px) { html:not(#_) .partners-in { min-height: 52px; gap: 14px; } html:not(#_) .partners-lbl { font-size: 20px; } }
+
+/* 2026-12-12 night FONTS FIX (Harrison: "nothing gets missed stacked on top of each other... weekly mowing stacked on top of each other.
+   The fonts just are all fucked up... The fonts have to be fixed"). The lettering drew its pine line with -webkit-text-stroke over a ring of
+   lime shadows. iPhones can paint that stroke ON TOP of the white letters (they come out thin and smeared), and the thick ring at line-height .98
+   ran the two lines into each other. Now: no stroke anywhere in headlines, upright letters (no fake slant), room between lines. html:not(#_)
+   wins over each page's own style block. Undo = delete this block. */
+html:not(#_) h1, html:not(#_) h1 b, html:not(#_) .hero-offer {
+  -webkit-text-stroke: 0; paint-order: normal; font-style: normal; transform: none;
+}
+html:not(#_) .page-hero h1, html:not(#_) .hero h1, html:not(#_) .ty h1, html:not(#_) .lv-hero h1 {
+  color: #fff; letter-spacing: .01em; line-height: 1.1;
+  text-shadow: 0 .06em 0 var(--pine), 0 2px 18px rgba(0,0,0,.4);
+}
+html:not(#_) .page-hero h1 .thin, html:not(#_) .hero h1 .thin { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+html:not(#_) .page-hero h1 .dot, html:not(#_) .hero h1 .dot { color: var(--lime); }
+/* the sign lettering (footer sign, Spring to Fall band): same logo look, built from shadows only so every phone draws it the same */
+html:not(#_) .nl-letter { -webkit-text-stroke: 0; paint-order: normal;
+  text-shadow: 0.050em 0.000em 0 var(--pine), 0.035em 0.035em 0 var(--pine), 0.000em 0.050em 0 var(--pine), -0.035em 0.035em 0 var(--pine), -0.050em 0.000em 0 var(--pine), -0.035em -0.035em 0 var(--pine), -0.000em -0.050em 0 var(--pine), 0.035em -0.035em 0 var(--pine), 0.100em 0.000em 0 var(--lime), 0.092em 0.038em 0 var(--lime), 0.071em 0.071em 0 var(--lime), 0.038em 0.092em 0 var(--lime), 0.000em 0.100em 0 var(--lime), -0.038em 0.092em 0 var(--lime), -0.071em 0.071em 0 var(--lime), -0.092em 0.038em 0 var(--lime), -0.100em 0.000em 0 var(--lime), -0.092em -0.038em 0 var(--lime), -0.071em -0.071em 0 var(--lime), -0.038em -0.092em 0 var(--lime), -0.000em -0.100em 0 var(--lime), 0.038em -0.092em 0 var(--lime), 0.071em -0.071em 0 var(--lime), 0.092em -0.038em 0 var(--lime); }
+
+/* 2026-12-12 night: video headers on near-black, not pine (Harrison: "I don't like that green background... 5 checks before we drive...
+   weekly mowing background. I don't really like that green for all of them"). Pages: lawn-mowing, five-before-we-drive, fall-cleanup,
+   hoa-commercial, aeration-fertilizer, yard-design. */
+header.vid-hero { background: var(--ink); }
+
+/* 2026-12-13 CONVERSION 1-3 (Harrison: "do 1 2 3"; list in .claude\pickup.md).
+   1: phones see the lime "Get my yard plan" pill in the pre-sell band (it was hidden), the arrow after the small line goes,
+      and the home hero lede hides on phones so the hero button sits on the first screen.
+   2: the Dec deal in the form head + "You can quit any day." under Send.
+   Five headline: keeps "Five Before" and "We Drive" together, so a computer breaks it like a phone. */
+@media (max-width: 700px) {
+  html:not(#_) .nl-presell-go { display: inline-flex; margin-top: 8px; padding: 10px 18px; font-size: 16px; }
+  html:not(#_) .nl-presell-txt small::after { content: none; }
+  html:has(#rail-band) .hero .hero-copy > .lede { display: none; }
+}
+html:not(#_) .form-deal { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--pine); color: #fff; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.form-quit { margin: 12px 0 0; text-align: center; color: var(--pine); font-size: 16px; font-weight: 600; }
+.h1-keep { white-space: nowrap; }
+/* 2026-12-13 DARK HEADER PROOF (pickup ask 3a: phone + computer shots of fall-cleanup, hoa-commercial, aeration-fertilizer, yard-design).
+   1: phones: every video header starts 20px under the band (aeration + yard-design still had the old 64px empty band; strip pages got 20px on 10/31).
+   2: phones: no soft black glow behind the headline. On the solid near-black ground it did nothing and drew a faint box around each line.
+   3: computers, wide-video headers: headline a little smaller and the lede narrower, so "FALL CLEANUPS" and its lede stop running into the slanted photo edge.
+   Undo: delete this block. */
+@media (max-width: 959px) {
+  html:not(#_) header.vid-hero { padding-top: 20px; }
+  html:not(#_) header.vid-hero h1 { text-shadow: 0 .06em 0 var(--pine); }
+}
+@media (min-width: 960px) {
+  html:not(#_) header.vid-hero[data-broll-wide] h1 { font-size: clamp(48px, 5.1vw, 80px); }
+  html:not(#_) header.vid-hero[data-broll-wide] .hero-in .lede { max-width: 34em; }
+}
+
+/* 2026-12-13 MENU CLEAN (Harrison: "when you put down the menu and then you're still able to see the services. It looks all funky.")
+   Phones + tablets: the service drops hide while the menu is open (the menu starts right under the logo bar, site.js);
+   phones: the menu covers the full width, so no strip of the page peeks out on the left. */
+@media (max-width: 1179px) {
+  html:has(#menu-panel:not([hidden])):not(#_) .svc-wrap { visibility: hidden; }
+}
+@media (max-width: 599px) {
+  html:not(#_) .menu-panel > nav { width: 100%; border-left: 0; }
+}

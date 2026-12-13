@@ -95,7 +95,7 @@
   const panel = document.getElementById('menu-panel');
   if (btn && panel) {
     const setMenu = open => {
-      if (open) { const hd = panel.closest(".site-head"), cw = hd.querySelector(".svc-wrap"); hd.classList.remove("chips-away"); panel.style.top = Math.max(0, hd.getBoundingClientRect().bottom, cw && cw.offsetParent ? cw.getBoundingClientRect().bottom : 0) + "px"; } // 2026-11-14: side menu starts under the header + service chips
+      if (open) { const hd = panel.closest(".site-head"); hd.classList.remove("chips-away"); panel.style.top = Math.max(0, hd.getBoundingClientRect().bottom) + "px"; } // 2026-12-13 (Harrison: services still showing under the open menu "looks all funky"): menu starts right under the logo bar; the chips hide while it is open (chrome.css MENU CLEAN)
       btn.setAttribute('aria-expanded', open); panel.hidden = !open;
       btn.querySelector('.menu-word').textContent = open ? 'Close' : 'Menu';
     };

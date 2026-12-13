@@ -194,6 +194,15 @@
   <!-- 2026-11-14 round 2: holds the chip row's room at the top of the page (the chips float, so they can slide away while reading) -->
   <div class="svc-space" aria-hidden="true"></div>
   <!-- /@header -->
+<!-- 2026-12-13 (Harrison: "do 1 2 3", conversion item 3): the home pre-sell band on this page too. Same words as home; on Dec 24 it turns into "One call does it all" (preview ?presell=after). Draft. -->
+<aside class="nl-presell" aria-label="The Spring to Fall Plan">
+  <a class="wrap nl-presell-in" href="../?need=mulch#plan-form">
+    <span class="nl-letter">The Spring to Fall Plan</span>
+    <span class="nl-presell-txt draft">Sign by Dec 23 and we add fall aeration free. <small>When you pay in full or in 2 payments.</small></span>
+    <span class="nl-presell-go">Get my yard plan <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</aside>
+<script>(function(){ if (new Date() >= new Date(2026, 11, 24) || /presell=after/.test(location.search)) { var t = document.querySelector('.nl-presell-txt'); if (t) t.innerHTML = 'One call does it all. <small>You don&rsquo;t have to worry about your yard all season.</small>'; } })();</script>
 
   <main id="top">
     <!-- 2026-10-07: new page. Tips come from Harrison's own Google posts (Aug 2026: "Mulch anytime of the year works!",

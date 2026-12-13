@@ -121,7 +121,7 @@
        Computers: the see-through green over the orange leaves read muddy. Now the words sit on SOLID pine cut on a slant with a lime edge,
        and the leaf video shows bright and clear on the right. Phones: the video frame gets a small tilt, like the review cards. Fall page only. */
     @media (min-width: 960px) {
-      header.vid-hero[data-broll-wide]::before { background: var(--pine); clip-path: polygon(0 0, max(64%, 860px) 0, max(56%, 760px) 100%, 0 100%); }
+      header.vid-hero[data-broll-wide]::before { background: var(--ink); /* 2026-12-12 night: was pine (Harrison: no green backgrounds) */ clip-path: polygon(0 0, max(64%, 860px) 0, max(56%, 760px) 100%, 0 100%); }
       header.vid-hero[data-broll-wide]::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--lime);
         clip-path: polygon(max(64%, 860px) 0, calc(max(64%, 860px) + 14px) 0, calc(max(56%, 760px) + 14px) 100%, max(56%, 760px) 100%); }
       header.vid-hero[data-broll-wide] .hero-in::before { display: none; } /* solid pine needs no dark smudge behind the words */
@@ -270,6 +270,15 @@
   <!-- 2026-11-14 round 2: holds the chip row's room at the top of the page (the chips float, so they can slide away while reading) -->
   <div class="svc-space" aria-hidden="true"></div>
   <!-- /@header -->
+<!-- 2026-12-13 (Harrison: "do 1 2 3", conversion item 3): the home pre-sell band on this page too. Same words as home; on Dec 24 it turns into "One call does it all" (preview ?presell=after). Draft. -->
+<aside class="nl-presell" aria-label="The Spring to Fall Plan">
+  <a class="wrap nl-presell-in" href="../?need=leaves#plan-form">
+    <span class="nl-letter">The Spring to Fall Plan</span>
+    <span class="nl-presell-txt draft">Sign by Dec 23 and we add fall aeration free. <small>When you pay in full or in 2 payments.</small></span>
+    <span class="nl-presell-go">Get my yard plan <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</aside>
+<script>(function(){ if (new Date() >= new Date(2026, 11, 24) || /presell=after/.test(location.search)) { var t = document.querySelector('.nl-presell-txt'); if (t) t.innerHTML = 'One call does it all. <small>You don&rsquo;t have to worry about your yard all season.</small>'; } })();</script>
 
   <main id="top">
     <!-- 2026-10-07: new page. Leaf lines come from the approved copy bank (call script + texts, 2026-10-01).

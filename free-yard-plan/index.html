@@ -77,6 +77,7 @@
     .opt:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
     .opt[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
     .opt small { display: block; font-size: 14px; font-weight: 500; opacity: .85; }
+    .opt:has(> span) { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; } .opt > span { font-size: 18px; font-weight: 700; } /* 2026-12-13 size cards: plain word on top, acres under */
     .fyp-err { margin-top: var(--s3); font-size: 14px; font-weight: 700; color: #b3261e; }
     .fyp-nav { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s6); }
     .fyp-nav .btn { flex: 1; justify-content: center; }
@@ -143,6 +144,7 @@
     @media (min-width: 760px) { .next-boxes { grid-template-columns: repeat(3, 1fr); gap: var(--s4); } }
     .next-box { padding: var(--s4) var(--s6); border-radius: 16px; background: #f1f9ec; border: 2px solid var(--pine); font-size: 16px; line-height: 1.5; }
     .next-box b.n { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--s2); border-radius: 50%; background: var(--pine); color: #fff; font-family: var(--font-display); font-weight: 400; font-size: 16px; }
+    @media (max-width: 759px) { .next-box { display: flex; align-items: center; gap: var(--s4); padding: var(--s3) var(--s4); } .next-box b.n { flex: none; margin-bottom: 0; } } /* 2026-12-13: phones, number beside the words (was stacked, tall boxes) */
     .eg { display: grid; gap: var(--s4); margin-top: var(--s4); }
     @media (min-width: 900px) { .eg { grid-template-columns: 1fr 1fr; } }
     .eg figure { margin: 0; }
@@ -155,6 +157,7 @@
     .send-form input:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; border-color: var(--forest); }
     .send-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .send { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+    .send-form label.snow-ck { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: var(--mist); font-weight: 600; cursor: pointer; } .snow-ck input { width: 22px; height: 22px; flex: none; accent-color: var(--forest); color-scheme: light; /* 2026-12-13: the site root is color-scheme dark, which drew the empty box as a black square */ } /* 2026-12-13 snow line moved here from the old step 2 */
     @media (max-width: 600px) {
       .fyp { padding: var(--s6) var(--s4); box-shadow: 6px 6px 0 var(--lime); }
       .board { padding: var(--s4); }
@@ -311,9 +314,9 @@
     <header class="fp-hero">
       <div class="wrap">
         <ol class="crumbs"><li><a href="../">Home</a></li><li aria-current="page">Free yard plan</li></ol>
-        <p class="eyebrow" style="margin-top: var(--s4)">About one minute</p>
+        <p class="eyebrow draft" style="margin-top: var(--s4)">About 30 seconds</p>
         <h1>Build your free yard plan</h1>
-        <p class="lede">Tell me about your yard. Your whole year shows up below, month by month. Send it to me and I walk your yard.</p>
+        <p class="lede draft">Tap a few boxes and your whole year shows up. Send it to me and I walk your yard.</p>
       </div>
     </header>
 
@@ -322,89 +325,44 @@
         <div class="fyp" data-fyp>
           <div class="fyp-bar">
             <button class="fyp-back" type="button" data-back>Back</button>
-            <span>Step <b data-n>1</b> of 4</span>
+            <span>Step <b data-n>1</b> of 3</span>
             <span class="meter" aria-hidden="true"><i data-fill></i></span>
           </div>
 
-          <!-- STEP 1: your yard -->
+          <!-- STEP 1: yard size (2026-12-13, Harrison: "dumbed down a little bit... I do really like the setup"). Town question gone (the address has it),
+               the old step 2 "What's on it?" gone (services start ticked on the next step), mulch color + bush count + pick-a-month gone (seen on the walk).
+               Tapping a size moves on by itself. Old page: library\held\free-yard-plan-2026-12-13\index.html -->
           <div class="fyp-step on" data-step="1" aria-live="polite">
-            <h2>Your yard</h2>
-            <h3>Where's your yard?</h3>
-            <div class="opts two" role="group" aria-label="Town" data-group="town">
-              <button class="opt" type="button" aria-pressed="false" data-v="Richfield">Richfield</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Brecksville">Brecksville</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Broadview Heights">Broadview Heights</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Bath">Bath</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Hinckley">Hinckley</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Granger">Granger</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Akron">Akron</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="North Royalton">North Royalton</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Medina">Medina</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Somewhere else">Somewhere else</button>
-            </div>
-            <h3>How big is the yard?</h3>
-            <p class="fyp-sub">Your best guess is fine.</p>
+            <h2 class="draft">How big is your yard?</h2>
+            <p class="fyp-sub draft">A guess is fine.</p>
             <div class="opts" role="group" aria-label="Yard size" data-group="size">
-              <button class="opt" type="button" aria-pressed="false" data-v="Under 1/4 acre">Under 1/4 acre<small>A small lot</small></button>
-              <button class="opt" type="button" aria-pressed="false" data-v="1/4 to 1/2 acre">1/4 to 1/2 acre<small>A normal yard in a neighborhood</small></button>
-              <button class="opt" type="button" aria-pressed="false" data-v="1/2 to 2 acres">1/2 to 2 acres<small>A big yard with room to spread out</small></button>
-              <button class="opt" type="button" aria-pressed="false" data-v="Over 2 acres">Over 2 acres</button>
+              <button class="opt" type="button" aria-pressed="false" data-v="Under 1/4 acre"><span class="draft">Small</span><small>Under 1/4 acre</small></button>
+              <button class="opt" type="button" aria-pressed="false" data-v="1/4 to 1/2 acre"><span class="draft">Normal</span><small>1/4 to 1/2 acre</small></button>
+              <button class="opt" type="button" aria-pressed="false" data-v="1/2 to 2 acres"><span class="draft">Big</span><small>1/2 to 2 acres</small></button>
+              <button class="opt" type="button" aria-pressed="false" data-v="Over 2 acres"><span class="draft">Really big</span><small>Over 2 acres</small></button>
               <button class="opt" type="button" aria-pressed="false" data-v="Not sure">Not sure</button>
             </div>
-            <p class="fyp-err" data-err hidden>Pick your town and your yard size.</p>
+            <p class="fyp-err draft" data-err hidden>Tap your yard size.</p>
             <div class="fyp-nav"><button class="btn btn-lime" type="button" data-next>Next
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
           </div>
 
-          <!-- STEP 2: what's on it -->
+          <!-- STEP 2: build your year (your-year picker + timeline) -->
           <div class="fyp-step" data-step="2">
-            <h2>What's on it?</h2>
-            <p class="fyp-sub">Tap all that fit, then hit Next.</p>
-            <div class="opts two" role="group" aria-label="What's on your yard" data-group="has">
-              <button class="opt" type="button" aria-pressed="false" data-v="mowing">Lawn to mow</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="mulch">Beds with mulch</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="bushes">Bushes to trim</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="leaves">Lots of leaves in the fall</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="trees">Small trees to cut back</button>
-              <button class="opt" type="button" aria-pressed="false" data-v="snow">A driveway you want cleared of snow this winter</button>
-            </div>
-            <div class="sub-q" data-sub="mulch" hidden>
-              <h3>What color mulch?</h3>
-              <div class="opts three" role="group" aria-label="Mulch color" data-group="mulchColor">
-                <button class="opt" type="button" aria-pressed="false" data-v="Black">Black</button>
-                <button class="opt" type="button" aria-pressed="false" data-v="Brown">Brown</button>
-                <button class="opt" type="button" aria-pressed="false" data-v="Not sure">Not sure</button>
-              </div>
-            </div>
-            <div class="sub-q" data-sub="bushes" hidden>
-              <h3>How many bushes?</h3>
-              <div class="opts two" role="group" aria-label="How many bushes" data-group="bushCount">
-                <button class="opt" type="button" aria-pressed="false" data-v="A few">A few</button>
-                <button class="opt" type="button" aria-pressed="false" data-v="About 10">About 10</button>
-                <button class="opt" type="button" aria-pressed="false" data-v="20 or more">20 or more</button>
-              </div>
-            </div>
-            <p class="fyp-err" data-err hidden>Tap at least one.</p>
-            <div class="fyp-nav"><button class="btn btn-lime" type="button" data-next>Next
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-          </div>
-
-          <!-- STEP 3: build your year (your-year picker + timeline) -->
-          <div class="fyp-step" data-step="3">
             <h2>Build your year</h2>
-            <p class="fyp-sub">I ticked what fits your yard. Tick or untick whatever you like. Your year builds as you go.</p>
+            <p class="fyp-sub draft">We ticked the usual ones. Tap to add or take off.</p>
             <div class="yr">
               <fieldset class="picks" aria-describedby="yr-help">
                 <legend>Pick your services</legend>
                 <p id="yr-help" class="sr">Each service you tick adds a row to your year.</p>
-                <label class="pick"><input type="checkbox" value="mowing" data-m="4,5,6,7,8,9,10" data-has="mowing" /><span><span><b>Weekly mowing</b><small>Same crew, same day every week</small></span></span></label>
-                <label class="pick"><input type="checkbox" value="spring" data-m="3,4" /><span><span><b>Spring cleanup</b><small>Sticks and dead leaves gone before the first mow</small></span></span></label>
-                <label class="pick"><input type="checkbox" value="mulch" data-m="5" data-flex="4,5,6,7,8,9,10,11" data-has="mulch" /><span><span><b>Mulch and beds</b><small>Mulch anytime of the year works! Pick your month.</small></span></span></label>
-                <label class="pick"><input type="checkbox" value="bushes" data-m="6,9" data-has="bushes" /><span><span><b>Bush trimming</b><small>Shaped in early summer and again in fall</small></span></span></label>
-                <label class="pick"><input type="checkbox" value="aeration" data-m="9" data-name="Aeration and overseeding" /><span><span><b>Aeration and overseeding</b><small>Early fall, when it works best in Ohio</small></span></span></label>
-                <label class="pick"><input type="checkbox" value="aeration" data-m="4,9,11" data-name="Fertilizer" /><span><span><b>Fertilizer</b><small>Spring, early fall and late fall</small></span></span></label>
-                <label class="pick"><input type="checkbox" value="leaves" data-m="10,11" data-has="leaves" /><span><span><b>Leaf cleanup</b><small>A photo every visit</small></span></span></label>
-                <label class="pick"><input type="checkbox" value="design" data-m="3,4,5" /><span><span><b>Planting and bed refresh</b><small>Planned in early spring, planted after</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="mowing" data-m="4,5,6,7,8,9,10" checked /><span><span><b>Weekly mowing</b><small class="draft">Same crew, same day</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="spring" data-m="3,4" checked /><span><span><b>Spring cleanup</b><small class="draft">Before the first mow</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="mulch" data-m="5" checked /><span><span><b>Mulch and beds</b><small class="draft">Fresh mulch in spring</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="bushes" data-m="6,9" checked /><span><span><b>Bush trimming</b><small class="draft">Summer and fall</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="aeration" data-m="9" data-name="Aeration and overseeding" /><span><span><b>Aeration and overseeding</b><small class="draft">Early fall</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="aeration" data-m="4,9,11" data-name="Fertilizer" /><span><span><b>Fertilizer</b><small class="draft">Spring and fall</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="leaves" data-m="10,11" checked /><span><span><b>Leaf cleanup</b><small>A photo every visit</small></span></span></label>
+                <label class="pick"><input type="checkbox" value="design" data-m="3,4,5" /><span><span><b>Planting and bed refresh</b><small class="draft">New plants in spring</small></span></span></label>
               </fieldset>
 
               <div class="board" aria-live="polite">
@@ -413,7 +371,7 @@
                 <ul class="yr-rows" data-rows></ul>
                 <p class="yr-empty" data-empty hidden>Tick a service on the left to start your year.</p>
                 <div class="sum" data-sum></div>
-                <p class="yr-note">Months are a guide. Weather moves things a little each year, and Harrison sets your real dates. It all goes on one plan for the whole year.</p>
+                <p class="yr-note draft">Harrison sets your real dates.</p>
               </div>
             </div>
             <p class="fyp-err" data-err hidden>Tick at least one service.</p>
@@ -424,8 +382,8 @@
           <!-- 2026-12-09 (Harrison's pick): the "pick 1 of 3 free services" step is gone. One free extra, the same deal as the band on the home page:
                free fall aeration when they sign by Dec 23. It shows on the plan below and comes off by itself on Dec 24 (script: FREE EXTRA). -->
 
-          <!-- STEP 4: your yard plan -->
-          <div class="fyp-step" data-step="4">
+          <!-- STEP 3: your yard plan -->
+          <div class="fyp-step" data-step="3">
             <h2>Your yard plan</h2>
             <p class="fyp-sub" data-where></p>
             <div class="board" style="margin-top: var(--s6)">
@@ -434,15 +392,14 @@
               <ul class="yr-rows" data-final-rows></ul>
             </div>
 
-            <h3>What you picked</h3>
-            <ul class="plan-list" data-list></ul>
+            <!-- 2026-12-13: "What you picked" list off (the year board above already shows it) -->
             <div class="free-pick" data-free-box><span>Free with your plan</span><b>Fall aeration</b><small>Sign by Dec 23. When you pay in full or in 2 payments.</small></div>
 
             <h3>What happens next</h3>
             <div class="next-boxes">
-              <div class="next-box"><b class="n">1</b><span>Harrison walks your yard on his own. You don't have to be home.</span></div>
-              <div class="next-box"><b class="n">2</b><span>He brings your printed yard plan back to you, with a drawing of your house and every bed on it.</span></div>
-              <div class="next-box"><b class="n">3</b><span>Your price is on the plan. It's yours to keep either way.</span></div>
+              <div class="next-box"><b class="n">1</b><span class="draft">Harrison walks your yard. You don't have to be home.</span></div>
+              <div class="next-box"><b class="n">2</b><span class="draft">He brings you your printed plan with the price on it.</span></div>
+              <div class="next-box"><b class="n">3</b><span class="draft">It's yours to keep either way.</span></div>
             </div>
 
             <!-- EXAMPLE HOME: held 2026-12-09. The first example was a client's house; Harrison picked his OWN house as the example.
@@ -453,6 +410,7 @@
               <label><span>Name</span> <input type="text" name="name" autocomplete="name" required /></label>
               <label><span>Phone</span> <input type="tel" name="phone" autocomplete="tel" required /></label>
               <label><span>Street address</span> <input type="text" name="address" autocomplete="street-address" placeholder="Street and town" required /></label>
+              <label class="snow-ck"><input type="checkbox" name="snow" value="yes" /> <span class="draft">Clear my driveway of snow this winter too</span></label>
               <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <p class="fyp-err" data-form-err hidden>Add your name, phone and street address.</p>
               <div class="send">
@@ -655,8 +613,8 @@
       const FORM_KEY = '400879f5-5c14-4f34-a5aa-e9b00f5efea1'; // public by design, same key as the homepage form
       const track = (event, extra) => (window.dataLayer = window.dataLayer || []).push(Object.assign({ event }, extra || {}));
       const steps = [...root.querySelectorAll('[data-step]')];
-      const A = { town: '', size: '', has: [], mulchColor: '', bushCount: '', free: '' };
-      let at = 0, started = false, sig = '';
+      const A = { size: '', free: '' }; // 2026-12-13: 3 steps (size, year, send); town, has, mulch color, bush count gone
+      let at = 0, started = false;
 
       const picks = [...root.querySelectorAll('.pick input')];
       const rows = root.querySelector('[data-rows]');
@@ -727,50 +685,24 @@
           ? '<span><b>' + on.length + '</b> ' + (on.length === 1 ? 'service' : 'services') + '</span><span>Work in <b>' + months.length + '</b> of 12 months</span><span>Busiest: <b>' + MONTHS[busy.indexOf(top) - 1] + '</b></span>'
           : '';
       };
-      picks.forEach(p => p.addEventListener('change', () => { draw(); root.querySelector('[data-step="3"] [data-err]').hidden = true; }));
+      picks.forEach(p => p.addEventListener('change', () => { draw(); root.querySelector('[data-step="2"] [data-err]').hidden = true; }));
 
-      const showSubs = () => {
-        root.querySelector('[data-sub="mulch"]').hidden = !A.has.includes('mulch');
-        root.querySelector('[data-sub="bushes"]').hidden = !A.has.includes('bushes');
-      };
-
-      // the plan on step 5, plain words
-      const planLines = () => {
-        const out = picks.filter(p => p.checked).map(p => {
-          let note = '';
-          if (p.value === 'mulch' && A.mulchColor) note = 'Mulch color: ' + A.mulchColor.toLowerCase();
-          if (p.value === 'bushes' && A.bushCount) note = 'Bushes: ' + A.bushCount.toLowerCase();
-          return { name: nameOf(p), when: label(mths(p)), note };
-        });
-        const extra = [];
-        if (A.has.includes('trees')) extra.push('Small trees to cut back');
-        if (A.has.includes('snow')) extra.push('Driveway cleared of snow this winter');
-        return { out, extra };
-      };
+      const snowBox = root.querySelector('[name="snow"]');
       const buildFinal = () => {
-        root.querySelector('[data-where]').textContent = A.town && A.size ? A.town + ', ' + A.size.charAt(0).toLowerCase() + A.size.slice(1) + '.' : '';
+        root.querySelector('[data-where]').textContent = A.size && A.size !== 'Not sure' ? 'Yard size: ' + A.size + '.' : '';
         drawRows(finalRows, false);
-        const { out, extra } = planLines();
-        const ul = root.querySelector('[data-list]'); ul.innerHTML = '';
-        out.forEach(o => { const li = document.createElement('li'); const s = document.createElement('span'); s.textContent = o.name + ' (' + o.when + ')'; li.appendChild(s); if (o.note) { const sm = document.createElement('small'); sm.textContent = o.note; s.appendChild(sm); } ul.appendChild(li); });
-        extra.forEach(t => { const li = document.createElement('li'); const s = document.createElement('span'); s.textContent = t; li.appendChild(s); ul.appendChild(li); });
         buildSend();
       };
 
       // what gets sent
       const summaryLines = () => {
-        const { out, extra } = planLines();
-        const l = [];
-        l.push('Town: ' + A.town + '. Yard size: ' + A.size + '.');
-        l.push('My year: ' + out.map(o => o.name + ' (' + o.when + ')').join(', ') + '.');
-        if (A.has.includes('mulch') && A.mulchColor) l.push('Mulch color: ' + A.mulchColor + '.');
-        if (A.has.includes('bushes') && A.bushCount) l.push('Bushes: ' + A.bushCount + '.');
-        if (A.has.includes('leaves')) l.push('Lots of leaves in the fall.');
-        if (A.has.includes('trees')) l.push('Small trees to cut back.');
-        if (A.has.includes('snow')) l.push('Snow: I want my driveway cleared this winter.');
+        const out = picks.filter(p => p.checked).map(p => nameOf(p) + ' (' + label(mths(p)) + ')');
+        const l = ['Yard size: ' + A.size + '.', 'My year: ' + out.join(', ') + '.'];
+        if (snowBox && snowBox.checked) l.push('Snow: I want my driveway cleared this winter.');
         if (A.free) l.push('Free extra: ' + A.free + '.');
         return l;
       };
+      if (snowBox) snowBox.addEventListener('change', () => buildSend());
       const textLink = root.querySelector('[data-text]');
       const buildSend = () => {
         textLink.href = 'sms:+14406679642?&body=' + encodeURIComponent("Hi Harrison, here's my free yard plan. " + summaryLines().join(' ') + ' My address is ');
@@ -787,7 +719,7 @@
         const err = form.querySelector('[data-form-err]');
         if (!val('name') || !val('phone') || !val('address')) { err.hidden = false; return; }
         err.hidden = true;
-        const addr = val('address') + (A.town && A.town !== 'Somewhere else' && !new RegExp(A.town, 'i').test(val('address')) ? ', ' + A.town : '');
+        const addr = val('address');
         const lines = ["Hi Harrison, here's my free yard plan.", 'Name: ' + val('name'), 'Phone: ' + val('phone'), 'Address: ' + addr].concat(summaryLines(), ['Came from: the free yard plan page']);
         const services = picks.filter(p => p.checked).map(p => p.dataset.name || p.value).join(',');
         const first = val('name').split(/\s+/)[0].slice(0, 30);
@@ -831,21 +763,16 @@
         at = i;
         steps.forEach((s, k) => s.classList.toggle('on', k === i));
         root.querySelector('[data-n]').textContent = i + 1;
-        root.querySelector('[data-fill]').style.transform = 'scaleX(' + ((i + 1) / 4) + ')';
-        if (i === 2) {
-          const s = A.has.join(',');
-          if (s !== sig) { sig = s; picks.forEach(p => { if (p.dataset.has) p.checked = A.has.includes(p.dataset.has); }); }
-          draw();
-        }
-        if (i === 3) buildFinal();
+        root.querySelector('[data-fill]').style.transform = 'scaleX(' + ((i + 1) / steps.length) + ')';
+        if (i === 1) draw();
+        if (i === 2) buildFinal();
         const h = steps[i].querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
         root.scrollIntoView({ block: 'start', behavior: 'instant' }); // instant on purpose: smooth scrolling with the sticky call bar froze headless Chrome at step 5
       };
       const fail = (n, on) => { const e = steps[n].querySelector('[data-err]'); if (e) e.hidden = !on; return !on; };
       const next = () => {
-        if (at === 0) { if (!fail(0, !(A.town && A.size))) return; }
-        if (at === 1) { if (!fail(1, !A.has.length)) return; }
-        if (at === 2) { if (!fail(2, !picks.some(p => p.checked))) return; }
+        if (at === 0) { if (!fail(0, !A.size)) return; }
+        if (at === 1) { if (!fail(1, !picks.some(p => p.checked))) return; }
         if (at >= steps.length - 1) return;
         show(at + 1);
       };
@@ -855,16 +782,10 @@
         if (b) {
           const group = b.closest('[data-group]'), g = group.dataset.group;
           if (!started) { started = true; track('free_yard_plan_start'); }
-          if (g === 'has') {
-            b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-            A.has = [...group.querySelectorAll('[aria-pressed="true"]')].map(x => x.dataset.v);
-            showSubs();
-            const er = steps[1].querySelector('[data-err]'); if (er) er.hidden = true;
-          } else {
-            group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-            A[g] = b.dataset.v;
-            const er = group.closest('[data-step]').querySelector('[data-err]'); if (er && (g !== 'town' && g !== 'size' || (A.town && A.size))) er.hidden = true;
-          }
+          group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+          A[g] = b.dataset.v;
+          const er = group.closest('[data-step]').querySelector('[data-err]'); if (er) er.hidden = true;
+          if (g === 'size' && at === 0) setTimeout(() => { if (at === 0) show(1); }, 280); // a size tap moves on by itself
           return;
         }
         if (e.target.closest('[data-next]')) { next(); return; }
