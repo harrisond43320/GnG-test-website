@@ -430,13 +430,15 @@
         });
         clearTimeout(timer);
         const out = await res.json().catch(() => ({}));
-        if (res.ok && out.success) { track('generate_lead', { form: 'gift_card', method: 'form' }); location.href = '../thank-you/'; return; }
+        // 2026-12-20: tell the thank-you page it was sent, so it says "Got it! Thanks, <name>." (was the generic "Let's get you a yard plan.")
+        if (res.ok && out.success) { track('generate_lead', { form: 'gift_card', method: 'form' }); try { sessionStorage.setItem('gng_lead', JSON.stringify({ sent: true, first: val('name').split(/\s+/)[0].slice(0, 30) })); } catch (x) {} location.href = '../thank-you/'; return; }
       } catch (x) {}
       sending = false; word.textContent = was;
       track('form_service_fail', { form: 'gift_card' });
       const body = encodeURIComponent(lines.join('\n'));
       const onPhone = matchMedia('(pointer: coarse)').matches;
       const href = onPhone ? 'sms:+14406679642?&body=' + body : 'mailto:office@grassngardens.com?subject=' + encodeURIComponent('$50 gift card claim: ' + val('name')) + '&body=' + body;
+      try { sessionStorage.setItem('gng_lead', JSON.stringify({ href, app: onPhone ? 'text' : 'email', first: val('name').split(/\s+/)[0].slice(0, 30) })); } catch (x) {}
       (window.__gngOpen || (h => { location.href = h; }))(href);
       setTimeout(() => { location.href = '../thank-you/'; }, 700);
     });
