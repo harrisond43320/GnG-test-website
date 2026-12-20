@@ -51,6 +51,8 @@
     .gc-amt { grid-column: 1 / -1; grid-row: 2; font-family: 'Alfa Slab One', serif; font-size: 72px; line-height: 1; color: #fff; -webkit-text-stroke: 10px var(--pine, #1d4a22); paint-order: stroke fill; text-shadow: 4px 5px 0 var(--forest, #307537); }
     .gc-lbl { grid-row: 1; justify-self: end; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--jersey-blue, #a7cbe0); }
     .gc-name { grid-column: 1 / -1; grid-row: 3; font-weight: 700; font-size: 16px; color: rgba(255,255,255,.9); }
+    .gc-terms { margin-top: var(--s8); max-width: 30em; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.8); }
+    .gc-terms b { color: #fff; }
     .gc-form { padding: var(--s6); border-radius: 16px; background: #fff; color: var(--pine, #1d4a22); border: 4px solid var(--lime, #66b84a); box-shadow: 0 0 0 4px var(--pine, #1d4a22); }
     .gc-form h2 { font-family: var(--font-body, Barlow, sans-serif); font-weight: 700; font-size: 24px; line-height: 1.2; text-transform: none; color: var(--pine, #1d4a22); }
     .gc-form > p { margin-top: var(--s2); font-size: 16px; line-height: 1.4; color: #3d4a40; }
@@ -211,8 +213,7 @@
   <main id="top">
     <!-- 2026-12-12 DRAFT (Harrison: "Anyone can claim the $50... I'm going to reach out to each person who enters the event and just say,
          here's the free $50 gift card. Claim it on the website. That's it."). Unlisted: noindex, not in the menu, not in the sitemap.
-         He sends the link himself. Every line is class="draft" until he OKs it. What the card can be used on and when it ends are NOT
-         written here on purpose: those are his calls (open questions in the pickup file). Claims go to the same inbox as yard plan leads. -->
+         He sends the link himself. Every line is class="draft" until he OKs it. Card terms added 12/20 (see the line under the card). Claims go to the same inbox as yard plan leads. -->
     <section class="gc">
       <div class="wrap gc-grid">
         <div class="gc-copy reveal">
@@ -225,6 +226,9 @@
             <span class="gc-lbl">Gift card</span>
             <span class="gc-name">Grass 'n' Gardens</span>
           </div>
+          <!-- 2026-12-20 card terms (Harrison picked: $50 off a signed 2027 Spring to Fall Plan, good until 3/31/2027; the $1,000 is the
+               12/26 drawing prize, every entry gets a card, no cap shown). Sales tax rule: tax is figured on the price after the $50. -->
+          <p class="gc-terms draft"><b>Take $50 off your 2027 Spring to Fall Plan.</b> Good until March 31, 2027. Tax is figured after the $50 comes off.</p>
         </div>
 
         <div class="form-card gc-form reveal d1">
