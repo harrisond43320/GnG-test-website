@@ -1846,7 +1846,7 @@
 <script>(function(){ if (new Date() >= new Date(2026, 11, 24) || /presell=after/.test(location.search)) { var t = document.querySelector('.nl-presell-txt'); if (t) t.innerHTML = 'One call does it all. <small>You don’t have to worry about your yard all season.</small>'; } })();</script>
 
 <!-- 2026-12-22 PROUD PARTNERS back on localhost (Harrison: "just added Long Rentals, add that please"; logo from rent@longeventrentals.com, email "Logo" 12/22, used as sent).
-       Strip saved before at library/held/partner-strip.html. Add a partner = one more <li> here AND in the other page (home/index.html, community/index.html). 3+ partners = it starts rolling.
+       Strip saved before at library/held/partner-strip.html. Add a partner = one more <li> here AND in the other page (home/index.html, community/index.html). It rolls only when the logos do not fit on one line (12/22 night).
        DRAFT: stays off the live site until Long Event Rentals signs the name-and-logo paper and Harrison says "push". Next in: Bear Landscaping, Veronica Inc (her logo still owed). -->
   <section class="partners" aria-label="Our partners">
     <div class="partners-in">
@@ -1861,11 +1861,20 @@
     </div>
     <script>
       (() => {
-        const s = document.currentScript.parentElement, t = s.querySelector('.partners-track'), items = [...t.children];
-        if (items.length < 3) return;
-        items.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => a.tabIndex = -1); t.appendChild(c); });
-        s.style.setProperty('--roll-time', items.length * 6 + 's');
-        s.classList.add('roll');
+        // 2026-12-22 night: rolls only when the logos do not fit on one line (computers with 3 = still; phones = roll). A touch holds it still for 4 s so the tap lands.
+        const s = document.currentScript.parentElement, inn = s.querySelector('.partners-in'), t = s.querySelector('.partners-track'), items = [...t.children];
+        let w = 0, hold;
+        const fit = () => {
+          if (innerWidth === w) return; w = innerWidth;
+          s.classList.remove('roll'); [...t.children].slice(items.length).forEach(c => c.remove());
+          const win = s.querySelector('.partners-win'); if (inn.scrollWidth <= inn.clientWidth + 1 && t.scrollWidth <= win.clientWidth + 1) return;
+          items.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => a.tabIndex = -1); t.appendChild(c); });
+          s.style.setProperty('--roll-time', items.length * 6 + 's');
+          s.classList.add('roll');
+        };
+        fit(); addEventListener('resize', fit);
+        s.addEventListener('touchstart', () => { clearTimeout(hold); s.classList.add('hold'); }, { passive: true });
+        s.addEventListener('touchend', () => { clearTimeout(hold); hold = setTimeout(() => s.classList.remove('hold'), 4000); }, { passive: true });
       })();
     </script>
   </section>
