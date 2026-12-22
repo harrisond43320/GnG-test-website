@@ -843,6 +843,9 @@ html:not(#_) .partners-lbl { margin: 0; font-family: 'Alfa Slab One', serif; fon
 html:not(#_) .partners-track a:hover, html:not(#_) .partners-track a:focus-visible { text-shadow: none; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
 html:not(#_) .partners-track a:focus-visible { outline: 3px solid var(--pine, #1d4a22); outline-offset: 3px; }
 @media (max-width: 767px) { html:not(#_) .partners-in { min-height: 52px; gap: 14px; } html:not(#_) .partners-lbl { font-size: 20px; } }
+/* 2026-12-22 partner logos that fade into the light blue strip (Long Event Rentals: blue letters) sit on a small white tile; the logo itself is untouched */
+html:not(#_) .partners-track img.partner-tile { height: 44px; padding: 3px 10px; box-sizing: content-box; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(29,74,34,.25); }
+@media (max-width: 767px) { html:not(#_) .partners-track img.partner-tile { height: 40px; padding: 3px 8px; } }
 
 /* 2026-12-12 night FONTS FIX (Harrison: "nothing gets missed stacked on top of each other... weekly mowing stacked on top of each other.
    The fonts just are all fucked up... The fonts have to be fixed"). The lettering drew its pine line with -webkit-text-stroke over a ring of
