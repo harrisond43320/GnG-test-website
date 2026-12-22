@@ -846,6 +846,19 @@ html:not(#_) .partners-track a:focus-visible { outline: 3px solid var(--pine, #1
 /* 2026-12-22 partner logos that fade into the light blue strip (Long Event Rentals: blue letters) sit on a small white tile; the logo itself is untouched */
 html:not(#_) .partners-track img.partner-tile { height: 44px; padding: 3px 10px; box-sizing: content-box; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(29,74,34,.25); }
 @media (max-width: 767px) { html:not(#_) .partners-track img.partner-tile { height: 40px; padding: 3px 8px; } }
+/* 2026-12-22 PARTNERS TWO-UP (Harrison: Bear Landscaping and Design is confirmed, "add them to the website along with the link in the
+   Proud Partner section ... It has to look best on" the phone). Every partner logo now sits in the SAME size white tile, so a square logo
+   (Long) and a wide one (Bear) look like a matched set. Phones: the label gets its own line, the tiles sit centered under it, side by side.
+   At 3+ partners the strip still rolls (script in the strip). Undo: delete this block. */
+html:not(#_) .partners-track img.partner-tile { width: 150px; height: 48px; object-fit: contain; padding: 4px 12px; }
+html:not(#_) .partners-in { padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 767px) {
+  html:not(#_) .partners:not(.roll) .partners-in { flex-wrap: wrap; row-gap: 6px; padding: 10px 16px 12px; }
+  html:not(#_) .partners:not(.roll) .partners-lbl { flex: 1 0 100%; text-align: center; padding: 2px 0 4px; }
+  html:not(#_) .partners:not(.roll) .partners-track { justify-content: center; gap: 12px; }
+  html:not(#_) .partners-track img.partner-tile { width: 132px; height: 44px; padding: 4px 10px; }
+}
+@media (max-width: 340px) { html:not(#_) .partners-track img.partner-tile { width: 116px; height: 40px; padding: 4px 8px; } }
 
 /* 2026-12-12 night FONTS FIX (Harrison: "nothing gets missed stacked on top of each other... weekly mowing stacked on top of each other.
    The fonts just are all fucked up... The fonts have to be fixed"). The lettering drew its pine line with -webkit-text-stroke over a ring of
@@ -905,4 +918,65 @@ html:not(#_) .form-deal { margin: 14px 0 0; padding: 10px 14px; border-radius: 1
 }
 @media (max-width: 599px) {
   html:not(#_) .menu-panel > nav { width: 100%; border-left: 0; }
+}
+
+/* 2026-12-22 SPACING PASS 12/22 (Harrison: "make sure all spacing is right on all areas of the website"). Found by a phone + computer scan of every page.
+   1) The 6 town service pages (lawn-mowing-*-oh, mulch-beds-*-oh) use the count cards but never had their styles (those live inline on the town
+      and HOA area pages, which still win over these), so "26Akron yards" ran together. Same cards as the town pages now.
+   2) Phones: in-text links get 10px above and below for a 44px tap (block "44px tap targets"); the checklist links (.gets a) painted their green
+      box over that whole height, so it covered the line above and below (HOA area pages, "See mowing"). The tap area stays; the green is now a
+      band the height of the words (same fix the town links got 11/11).
+   3) Town links under the count cards ("See mulch and beds in Akron Â· All weekly mowing") broke in the middle of a link on phones; each link now
+      stays in one piece.
+   Undo: delete this block. */
+.count-row { display: grid; gap: var(--s3, 12px); margin-top: var(--s12, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.count { padding: var(--s6, 24px); border-radius: 16px; background: #fff; border: 2px solid var(--line-light); text-align: center; }
+.count b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 8vw, 56px); line-height: 1; color: var(--pine); }
+.count span { display: block; margin-top: var(--s2, 8px); font-size: 16px; font-weight: 600; color: var(--ink-muted); }
+@media (max-width: 600px) { .count { padding: var(--s4, 16px) var(--s2, 8px); } .count b { font-size: 34px; } .count span { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; } }
+@media (max-width: 899px) {
+  html:not(#_) .gets a { background: linear-gradient(rgba(102,184,74,.15), rgba(102,184,74,.15)) center / 100% 1.45em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  html:not(#_) :not(.light) > .wrap > .split .gets a, html:not(#_) .coal .gets a { background: linear-gradient(rgba(102,184,74,.24), rgba(102,184,74,.24)) center / 100% 1.45em no-repeat; }
+  html:not(#_) .gets a:active { background: linear-gradient(rgba(102,184,74,.42), rgba(102,184,74,.42)) center / 100% 1.45em no-repeat; }
+}
+@media (max-width: 767px) { html:not(#_) .town-line { display: flex; flex-direction: column; align-items: center; font-size: 0; line-height: 0; max-width: none; } html:not(#_) .town-line a { font-size: 18px; line-height: 1.45; margin: 0; } } /* phones: one town link per line, centered, the dots between them hidden */
+main > section[style*="padding-top:0"] { display: flow-root; } /* 13 town pages: a light section with no top padding let its first child's top margin leak out, so a 32px dark bar showed between two light sections */
+.gets a { white-space: nowrap; } /* short "See mowing" links stay in one piece (they split onto 2 lines on computers) */
+/* 2026-12-22 PHONE TOP, SMALLER (Harrison: "the setup of the iPhone could look a little bit better for the spring to fall plan. It just looks
+   like a little bit too much up there. In the Proud Partners section as well... Maybe shrink the header section of where the mulch, mowing,
+   trimming, aeration is... much smaller in a sense and shape that towards that vine."). Phones only; computers untouched (he likes them).
+   1) Service drops 44x52 -> 32x38 on a thin vine (the logo swoosh) with the logo leaf between drops; small icon badges off. Row 94 -> 68px.
+   2) Spring to Fall Plan band: smaller sign lettering, tighter, smaller pill. 153 -> about 120px.
+   3) Proud partners: label and both logos on ONE line (label on 2 short lines), same blue band. 116 -> about 60px. Under 370px it stacks like before.
+   Undo: delete this block. */
+@media (max-width: 767px) {
+  html:not(#_) { --chips-h: 68px; }
+  html:not(#_) section[id] { scroll-margin-top: 152px; }
+  html:not(#_) .svc-chips { padding-top: 7px; padding-bottom: 5px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='20' viewBox='0 0 132 20'%3E%3Cpath d='M0 10C22 4 44 4 66 10S110 16 132 10' fill='none' stroke='%23307537' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 16px / 132px 20px repeat-x; }
+  html:not(#_) .svc-chips a { position: relative; gap: 3px; padding-top: 0; }
+  html:not(#_) .svc-chips i { width: 32px; height: 38px; }
+  html:not(#_) .svc-chips img { left: 2.5px; top: 4px; width: calc(100% - 5px); height: calc(100% - 6px); }
+  html:not(#_) .svc-chips .ri { display: none; }
+  html:not(#_) .svc-chips .chip-all svg { width: 16px; height: 16px; margin-top: 7px; }
+  html:not(#_) .svc-chips span { position: relative; padding: 0 3px; background: #fff; border-radius: 4px; }
+  /* the logo leaf on the vine, in the gap after each drop, turned up and down in turn like a real vine */
+  html:not(#_) .svc-chips a:not(:last-child)::after { content: ''; position: absolute; right: -6px; top: 12px; width: 12px; height: 18px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1430 60 380 580'%3E%3Cpath d='m 1468.4,624.9 c -3.6,-4.6 -15,-51.7 -18.8,-77.9 -3.5,-24 -4.9,-45.6 -5,-74.5 -0.1,-41.7 2.2,-58.2 12.8,-90 10.2,-30.8 19.7,-50.1 38.5,-78.4 14.5,-21.9 27.1,-37.2 54,-66.1 13.9,-14.9 16.1,-17.8 16.1,-21.9 0,-3.7 -11.9,4.4 114.2,-78 L 1776.9,75 l 8.1,0 c 6.6,0 8.2,0.3 8.7,1.7 0.8,2.1 1.5,1.1 -21.6,34.6 -10.7,15.5 -22.9,34.5 -27.2,42.1 -13.9,24.8 -31,63.6 -34.9,79.3 -3.4,13.5 -10.8,56.2 -12.4,71.3 -1.8,17.4 -3.2,37 -4.6,66 -2.8,57.2 -5.8,75.6 -18.5,113 -12.1,35.6 -29.8,64.3 -55.3,89.9 -14.2,14.2 -23.5,20.9 -41.9,30.1 -26.1,13 -57.7,20.5 -95.8,22.6 -9.7,0.5 -12.2,0.4 -13.1,-0.7 z' fill='%2366b84a' stroke='%231d4a22' stroke-width='26'/%3E%3C/svg%3E") center / contain no-repeat; }
+  html:not(#_) .svc-chips a:nth-child(even)::after { transform: scaleY(-1); top: 14px; }
+  html.chips-open:not(#_) .svc-chips { background-image: none; }
+  html.chips-open:not(#_) .svc-chips a::after { content: none; }
+
+  html:not(#_) .nl-presell .nl-presell-in { gap: 2px; padding-top: 10px; padding-bottom: 10px; }
+  html:not(#_) .nl-presell .nl-letter { font-size: 18px; }
+  html:not(#_) .nl-presell-txt { font-size: 16px; line-height: 1.3; }
+  html:not(#_) .nl-presell-txt small { font-size: 14px; }
+  html:not(#_) .nl-presell-go { margin-top: 6px; padding: 7px 14px; font-size: 16px; }
+}
+@media (min-width: 370px) and (max-width: 767px) {
+  html:not(#_) .partners:not(.roll) .partners-in { flex-wrap: nowrap; justify-content: center; gap: 10px; min-height: 0; padding: 8px 14px 9px; }
+  html:not(#_) .partners:not(.roll) .partners-lbl { flex: none; width: min-content; text-align: center; font-size: 15px; line-height: 1.05; padding: 0 2px 2px 0; }
+  html:not(#_) .partners:not(.roll) .partners-track { gap: 8px; }
+  html:not(#_) .partners-track img.partner-tile { width: 100px; height: 34px; padding: 3px 6px; }
+  html:not(#_) .partners-track a { min-height: 44px; }
 }
