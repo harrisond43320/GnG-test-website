@@ -771,8 +771,8 @@
 .qa-pop { justify-self: start; padding: 3px 9px; border-radius: 999px; background: rgba(102, 184, 74, .18); color: var(--forest); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
 .qa-a .qa-links { margin-top: var(--s3); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 16px; }
 /* links inside the how-it-starts steps */
-.how span a { color: var(--lime); font-weight: 700; padding: 0 4px; border-radius: 4px; background: rgba(102,184,74,.15); }
-.light .how span a { color: var(--forest); }
+.how span a { color: var(--lime); font-weight: 700; padding: 0 4px; border-radius: 4px; background: transparent; } /* 2026-12-22: the lime glow behind lime on the dark card was 4.18; glow on hover only */
+.light .how span a { color: var(--forest); background: rgba(102,184,74,.15); }
 .how span a:hover { background: rgba(102,184,74,.28); }
 .how span a:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
 
