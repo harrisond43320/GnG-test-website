@@ -1849,33 +1849,31 @@
 <!-- 2026-12-12 (Harrison: free aeration gone after Dec 23, then "just put the spring to fall plan"; his words "One call does it all... don't have to worry about your yard all season"). Was: the bar was removed Dec 24. Now it stays and only the words change. Preview the Dec 24 look with ?presell=after. Draft. -->
 <script>(function(){ if (new Date() >= new Date(2026, 11, 24) || /presell=after/.test(location.search)) { var t = document.querySelector('.nl-presell-txt'); if (t) t.innerHTML = 'One call does it all. <small>You don’t have to worry about your yard all season.</small>'; } })();</script>
 
-<!-- 2026-12-22 PROUD PARTNERS back on localhost (Harrison: "just added Long Rentals, add that please"; logo from rent@longeventrentals.com, email "Logo" 12/22, used as sent).
-       Strip saved before at library/held/partner-strip.html. Add a partner = one more <li> here AND in the other page (home/index.html, community/index.html). It rolls only when the logos do not fit on one line (12/22 night).
-       DRAFT: stays off the live site until Long Event Rentals signs the name-and-logo paper and Harrison says "push". Next in: Bear Landscaping, Veronica Inc (her logo still owed). -->
-  <section class="partners" aria-label="Our partners">
-    <div class="partners-in">
-      <p class="partners-lbl draft">Proud partners</p>
-      <div class="partners-win">
-        <ul class="partners-track">
-          <li><a href="https://longeventrentals.com/" target="_blank" rel="noopener" aria-label="Long Event Rentals website (opens in a new tab)"><img class="draft partner-tile" src="./img/partners/long-event-rentals.png" alt="Long Event Rentals" width="57" height="44" loading="lazy" decoding="async" /></a></li>
-          <li><a href="https://bearlandscapes.com/" target="_blank" rel="noopener" aria-label="Bear Landscaping and Design website (opens in a new tab)"><img class="draft partner-tile" src="./img/partners/bear-landscaping-design.png" alt="Bear Landscaping and Design" width="136" height="44" loading="lazy" decoding="async" /></a></li>
-          <li><a href="https://olesiastaverne.com/" target="_blank" rel="noopener" aria-label="Olesia's Taverne of Richfield website (opens in a new tab)"><img class="draft partner-tile" src="./img/partners/olesias-taverne.png" alt="Olesia's Taverne of Richfield" width="86" height="44" loading="lazy" decoding="async" /></a></li>
-          <!-- 2026-12-23 Specialty Detailing Co. (Harrison: "We got his confirmation. Let's run it."). Link = home page (his link was an ad click on /ppf). -->
-          <li><a href="https://www.specialtydetailingco.com/" target="_blank" rel="noopener" aria-label="Specialty Detailing Co. website (opens in a new tab)"><img class="draft partner-tile" src="./img/partners/specialty-detailing.png" alt="Specialty Detailing Co." width="50" height="44" loading="lazy" decoding="async" /></a></li>
-        </ul>
-      </div>
+<!-- @partners-bar -->
+  <!-- Written by sync-partners.ps1 from _partials/partners.csv (4 partners). Do not edit here: edit the list and run the script. -->
+  <section class="pbar" aria-label="Our proud partners">
+    <p class="pbar-tab"><span class="pbar-num">4</span><span class="pbar-lbl">Proud<br />partners</span></p>
+    <div class="pbar-win">
+      <ul class="pbar-track">
+          <li><a href="https://bearlandscapes.com/" target="_blank" rel="noopener" data-partner="bear" data-act="visit" data-spot="top-home" aria-label="Bear Landscaping and Design website (opens in a new tab)"><span class="pbar-tile"><img src="./img/partners/bear-landscaping-design.png" alt="Bear Landscaping and Design" width="111" height="36" loading="lazy" decoding="async" /></span></a></li>
+          <li><a href="https://olesiastaverne.com/" target="_blank" rel="noopener" data-partner="olesias" data-act="visit" data-spot="top-home" aria-label="Olesia&#39;s Taverne of Richfield website (opens in a new tab)"><span class="pbar-tile"><img src="./img/partners/olesias-taverne.png" alt="Olesia&#39;s Taverne of Richfield" width="70" height="36" loading="lazy" decoding="async" /></span></a></li>
+          <li><a href="https://longeventrentals.com/" target="_blank" rel="noopener" data-partner="long" data-act="visit" data-spot="top-home" aria-label="Long Event Rentals website (opens in a new tab)"><span class="pbar-tile"><img src="./img/partners/long-event-rentals.png" alt="Long Event Rentals" width="46" height="36" loading="lazy" decoding="async" /></span></a></li>
+          <li><a href="https://www.specialtydetailingco.com/" target="_blank" rel="noopener" data-partner="specialty" data-act="visit" data-spot="top-home" aria-label="Specialty Detailing Co. website (opens in a new tab)"><span class="pbar-tile"><img src="./img/partners/specialty-detailing.png" alt="Specialty Detailing Co." width="40" height="36" loading="lazy" decoding="async" /></span></a></li>
+      </ul>
     </div>
     <script>
       (() => {
-        // 2026-12-22 night: rolls only when the logos do not fit on one line (computers with 3 = still; phones = roll). A touch holds it still for 4 s so the tap lands.
-        const s = document.currentScript.parentElement, inn = s.querySelector('.partners-in'), t = s.querySelector('.partners-track'), items = [...t.children];
+        // Written by sync-partners.ps1. All fit = still + centered (never the same logo twice). Too many = copies roll at 40 px a second at any count.
+        const s = document.currentScript.closest('.pbar'), win = s.querySelector('.pbar-win'), t = s.querySelector('.pbar-track'), set = [...t.children];
         let w = 0, hold;
         const fit = () => {
           if (innerWidth === w) return; w = innerWidth;
-          s.classList.remove('roll'); [...t.children].slice(items.length).forEach(c => c.remove());
-          const win = s.querySelector('.partners-win'); if (inn.scrollWidth <= inn.clientWidth + 1 && t.scrollWidth <= win.clientWidth + 1) return;
-          items.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => a.tabIndex = -1); t.appendChild(c); });
-          s.style.setProperty('--roll-time', items.length * 6 + 's');
+          [...t.children].slice(set.length).forEach(c => c.remove()); s.classList.remove('roll', 'still');
+          const setW = t.scrollWidth;
+          if (setW <= win.clientWidth + 1) { s.classList.add('still'); return; }
+          const copies = Math.ceil((win.clientWidth + 1) / setW);
+          for (let i = 1; i < copies * 2; i++) set.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => a.tabIndex = -1); t.appendChild(c); });
+          s.style.setProperty('--t', (t.scrollWidth / 2 / 40).toFixed(1) + 's');
           s.classList.add('roll');
         };
         fit(); addEventListener('resize', fit);
@@ -1884,6 +1882,7 @@
       })();
     </script>
   </section>
+  <!-- /@partners-bar -->
 
   <main id="top">
     <!-- 2026-10-31: the Double Pass strip (expired 10/31) and the leaf strip came out; the top bar is the one banner now (save-5% removed 2026-11-13). -->
@@ -2218,7 +2217,22 @@
          (the top bar links #season). 2026-11-12 (Harrison: "get rid of the season pass"): the ticket block is gone; the page is in site/_retired/season-pass. -->
     <!-- 2026-11-13 night (Harrison: "Five before we drive... I don't really like the color of that"): off the dark pine block. White ground, pine words,
          the five checks as one short row of tags, the fix line and one link. Same five checks, same order, word for word. -->
-    <section class="promise" id="five">
+    <!-- @partners-cards -->
+  <!-- Phones only (computers hide it). Written by sync-partners.ps1 from _partials/partners.csv. Do not edit here. -->
+  <section class="pcards" id="partners" aria-labelledby="pcards-h">
+    <div class="wrap">
+      <h2 class="pcards-h" id="pcards-h"><span class="pcards-lead">Local spots our clients love</span><span class="pcards-lbl">Proud partners</span></h2>
+      <ul class="pcards-grid">
+          <li><a class="pc-card" href="https://bearlandscapes.com/" target="_blank" rel="noopener" data-partner="bear" data-act="visit" data-spot="home-cards" aria-label="Bear Landscaping and Design website (opens in a new tab)"><img src="./img/partners/bear-landscaping-design.png" alt="Bear Landscaping and Design" width="148" height="48" loading="lazy" decoding="async" /><span class="pc-line">Patios and fire pits</span><span class="pc-go">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="pc-card" href="https://olesiastaverne.com/" target="_blank" rel="noopener" data-partner="olesias" data-act="visit" data-spot="home-cards" aria-label="Olesia&#39;s Taverne of Richfield website (opens in a new tab)"><img src="./img/partners/olesias-taverne.png" alt="Olesia&#39;s Taverne of Richfield" width="93" height="48" loading="lazy" decoding="async" /><span class="pc-line">Dinner and drinks in Richfield</span><span class="pc-go">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="pc-card" href="https://longeventrentals.com/" target="_blank" rel="noopener" data-partner="long" data-act="visit" data-spot="home-cards" aria-label="Long Event Rentals website (opens in a new tab)"><img src="./img/partners/long-event-rentals.png" alt="Long Event Rentals" width="62" height="48" loading="lazy" decoding="async" /><span class="pc-line">Party and event rentals</span><span class="pc-go">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="pc-card" href="https://www.specialtydetailingco.com/" target="_blank" rel="noopener" data-partner="specialty" data-act="visit" data-spot="home-cards" aria-label="Specialty Detailing Co. website (opens in a new tab)"><img src="./img/partners/specialty-detailing.png" alt="Specialty Detailing Co." width="54" height="48" loading="lazy" decoding="async" /><span class="pc-line">Car detailing</span><span class="pc-go">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      </ul>
+      <p class="pcards-join">Own a business around here? Let's team up. <a href="sms:+14406679642">Text Harrison</a></p>
+    </div>
+  </section>
+  <!-- /@partners-cards -->
+  <section class="promise" id="five">
       <div class="wrap">
         <div class="promise-top reveal">
           <p class="eyebrow">Our promise</p>
@@ -2429,6 +2443,18 @@
           </ul>
         </div>
       </div>
+      <!-- @partners-foot -->
+      <!-- Every footer. Written by sync-partners.ps1 from _partials/partners.csv. Do not edit here. -->
+      <div class="foot-partners">
+        <p class="fp-lbl">Proud partners</p>
+        <ul class="fp-list">
+            <li><a href="https://bearlandscapes.com/" target="_blank" rel="noopener" data-partner="bear" data-act="visit" data-spot="footer" aria-label="Bear Landscaping and Design website (opens in a new tab)"><img src="./img/partners/bear-landscaping-design.png" alt="Bear Landscaping and Design" width="92" height="30" loading="lazy" decoding="async" /></a></li>
+            <li><a href="https://olesiastaverne.com/" target="_blank" rel="noopener" data-partner="olesias" data-act="visit" data-spot="footer" aria-label="Olesia&#39;s Taverne of Richfield website (opens in a new tab)"><img src="./img/partners/olesias-taverne.png" alt="Olesia&#39;s Taverne of Richfield" width="58" height="30" loading="lazy" decoding="async" /></a></li>
+            <li><a href="https://longeventrentals.com/" target="_blank" rel="noopener" data-partner="long" data-act="visit" data-spot="footer" aria-label="Long Event Rentals website (opens in a new tab)"><img src="./img/partners/long-event-rentals.png" alt="Long Event Rentals" width="39" height="30" loading="lazy" decoding="async" /></a></li>
+            <li><a href="https://www.specialtydetailingco.com/" target="_blank" rel="noopener" data-partner="specialty" data-act="visit" data-spot="footer" aria-label="Specialty Detailing Co. website (opens in a new tab)"><img src="./img/partners/specialty-detailing.png" alt="Specialty Detailing Co." width="34" height="30" loading="lazy" decoding="async" /></a></li>
+        </ul>
+      </div>
+      <!-- /@partners-foot -->
       <div class="foot">
         <p class="rec">Record &middot; <b>68</b> reviews &middot; <b>5.0</b> average</p>
         <p class="meta">Richfield, Ohio &middot; Crew starts at 6:30 AM, Monday to Saturday</p>

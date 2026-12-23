@@ -690,26 +690,6 @@ html:not(#_) .facts li:has(> span) > svg { position: absolute; left: 14px; top: 
 @media (min-width: 768px) and (max-width: 1179px) { html:not(#_) { --chips-h: 80px; } }
 @media (prefers-reduced-motion: reduce) { html:not(#_) .svc-chips { transition: none; } }
 
-/* 2026-12-01 PARTNER STRIP (Harrison: "an area ... right below the header of our partnerships that wouldn't scroll with the header ...
-   scroll left to right or right to left with all of our partners"). Home + Community only (his pick). Sits OUTSIDE the sticky header,
-   so it scrolls away with the page. Still while there are 1-2 partners; site.js-free roll turns on by itself at 3+ (script in the strip).
-   Markup lives in home/index.html and community/index.html: add a partner to BOTH. Logo files go in home/img/partners/. */
-.partners { background: var(--jersey-blue, #a7cbe0); color: var(--pine, #1d4a22); border-bottom: 3px solid var(--pine, #1d4a22); overflow: hidden; }
-.partners-in { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 44px; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-.partners-lbl { flex: none; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-.partners-track { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
-.partners-track a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; text-decoration: none; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 700; font-size: 16px; white-space: nowrap; border-radius: 8px; transition: text-shadow .25s; }
-.partners-track a:hover, .partners-track a:focus-visible { text-shadow: 0 0 6px rgba(255,255,255,.9); }
-.partners-track img { height: 34px; width: auto; display: block; }
-.partners-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--pine, #1d4a22); color: #fff; font-size: 14px; }
-/* 3+ partners: the list doubles and rolls right to left; hover or focus pauses it */
-.partners.roll .partners-in { justify-content: flex-start; padding-right: 0; }
-.partners.roll .partners-win { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
-.partners.roll .partners-track { width: max-content; padding-right: 32px; animation: partners-roll var(--roll-time, 30s) linear infinite; }
-.partners.roll:hover .partners-track, .partners.roll:focus-within .partners-track { animation-play-state: paused; }
-@keyframes partners-roll { to { transform: translateX(-50%); } }
-@media (max-width: 767px) { .partners-in { min-height: 40px; padding: 0 16px; gap: 12px; } .partners-lbl { font-size: 14px; } .partners-track a { font-size: 16px; } }
-@media (prefers-reduced-motion: reduce) { .partners.roll .partners-win { overflow-x: auto; } .partners.roll .partners-track { animation: none; } }
 
 /* 2026-12-07 NEW LOOK (12/4 print look), scoped to body.nl so other pages do not change. Scene above the footer. */
 .nl-scene { position: relative; background: #a7cbe0; height: clamp(300px, 28vw, 440px); overflow: hidden; }
@@ -834,31 +814,6 @@ html:not(#_) .facts li:has(> span) > svg { position: absolute; left: 14px; top: 
   html.chips-open:not(#_) .svc-chips { gap: 18px 0; padding-top: 14px; padding-bottom: 16px; }
 }
 
-/* 2026-12-12 PROUD PARTNERS LETTERING (Harrison: "I don't like the lettering of proud partners... I want it to be more fun, more like G'N'G...
-   based off of our logo, how we have on all of our brand assets"). The label now uses the logo lettering (Alfa Slab italic, white fill,
-   pine outline, forest offset), small. His call overrides the "no Alfa below 32px" rule for this one label. Her logo links to her site.
-   Undo: delete this block. */
-html:not(#_) .partners-in { min-height: 56px; gap: 20px; }
-html:not(#_) .partners-lbl { margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-style: italic; font-synthesis: style; font-size: 24px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; color: #fff; -webkit-text-stroke: .1em var(--pine, #1d4a22); paint-order: stroke fill; text-shadow: .05em .06em 0 var(--forest, #307537); padding: 2px 4px 4px 0; }
-html:not(#_) .partners-track a:hover, html:not(#_) .partners-track a:focus-visible { text-shadow: none; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
-html:not(#_) .partners-track a:focus-visible { outline: 3px solid var(--pine, #1d4a22); outline-offset: 3px; }
-@media (max-width: 767px) { html:not(#_) .partners-in { min-height: 52px; gap: 14px; } html:not(#_) .partners-lbl { font-size: 20px; } }
-/* 2026-12-22 partner logos that fade into the light blue strip (Long Event Rentals: blue letters) sit on a small white tile; the logo itself is untouched */
-html:not(#_) .partners-track img.partner-tile { height: 44px; padding: 3px 10px; box-sizing: content-box; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(29,74,34,.25); }
-@media (max-width: 767px) { html:not(#_) .partners-track img.partner-tile { height: 40px; padding: 3px 8px; } }
-/* 2026-12-22 PARTNERS TWO-UP (Harrison: Bear Landscaping and Design is confirmed, "add them to the website along with the link in the
-   Proud Partner section ... It has to look best on" the phone). Every partner logo now sits in the SAME size white tile, so a square logo
-   (Long) and a wide one (Bear) look like a matched set. Phones: the label gets its own line, the tiles sit centered under it, side by side.
-   At 3+ partners the strip still rolls (script in the strip). Undo: delete this block. */
-html:not(#_) .partners-track img.partner-tile { width: 150px; height: 48px; object-fit: contain; padding: 4px 12px; }
-html:not(#_) .partners-in { padding-top: 10px; padding-bottom: 10px; }
-@media (max-width: 767px) {
-  html:not(#_) .partners:not(.roll) .partners-in { flex-wrap: wrap; row-gap: 6px; padding: 10px 16px 12px; }
-  html:not(#_) .partners:not(.roll) .partners-lbl { flex: 1 0 100%; text-align: center; padding: 2px 0 4px; }
-  html:not(#_) .partners:not(.roll) .partners-track { justify-content: center; gap: 12px; }
-  html:not(#_) .partners-track img.partner-tile { width: 132px; height: 44px; padding: 4px 10px; }
-}
-@media (max-width: 340px) { html:not(#_) .partners-track img.partner-tile { width: 116px; height: 40px; padding: 4px 8px; } }
 
 /* 2026-12-12 night FONTS FIX (Harrison: "nothing gets missed stacked on top of each other... weekly mowing stacked on top of each other.
    The fonts just are all fucked up... The fonts have to be fixed"). The lettering drew its pine line with -webkit-text-stroke over a ring of
@@ -973,24 +928,11 @@ main > section[style*="padding-top:0"] { display: flow-root; } /* 13 town pages:
   html:not(#_) .nl-presell-txt small { font-size: 14px; }
   html:not(#_) .nl-presell-go { margin-top: 6px; padding: 7px 14px; font-size: 16px; }
 }
-@media (min-width: 370px) and (max-width: 767px) {
-  html:not(#_) .partners:not(.roll) .partners-in { flex-wrap: nowrap; justify-content: center; gap: 10px; min-height: 0; padding: 8px 14px 9px; }
-  html:not(#_) .partners:not(.roll) .partners-lbl { flex: none; width: min-content; text-align: center; font-size: 15px; line-height: 1.05; padding: 0 2px 2px 0; }
-  html:not(#_) .partners:not(.roll) .partners-track { gap: 8px; }
-  html:not(#_) .partners-track img.partner-tile { width: 100px; height: 34px; padding: 3px 6px; }
-  html:not(#_) .partners-track a { min-height: 44px; }
-  html:not(#_) .partners-track li { display: flex; align-items: center; }
-}
 
-/* 2026-12-22 night (Harrison: "click on it and not have it scroll at the same time", "why are you able to highlight it"):
-   no blue tap flash, no text select or image drag on the logos; a touch holds the roll still (.hold, set by the strip script). */
-.partners-track a, .partners-track img { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
-.partners.roll.hold .partners-track { animation-play-state: paused; }
 /* 2026-12-22 night PHONE TOP ROUND 2 (Harrison: "Proud Partners is huge... shrink the spring to fall deal... you should be able to see
    every single one of those three... It does not need to scroll if it doesn't need to"). Undo: delete this block.
    Pre-sell band on phones: title + offer words on the left, a two-line lime button on the right (about 135px -> 85px tall, same words).
    Partners on phones: small two-line label + all 3 logos in one row; tiles shrink to fit (min 76px), the roll only comes back when they don't fit. */
-@media (hover: none) { html:not(#_) .partners-track a:hover { filter: none; } }
 @media (max-width: 700px) {
   html:not(#_) body .nl-presell .nl-presell-in { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; row-gap: 3px; padding: 8px 12px 9px; text-align: left; }
   html:not(#_) body .nl-presell .nl-letter { grid-column: 1; grid-row: 1; font-size: 15px; line-height: 1.1; white-space: nowrap; }
@@ -999,16 +941,64 @@ main > section[style*="padding-top:0"] { display: flow-root; } /* 13 town pages:
   html:not(#_) body .nl-presell-txt small { font-size: 14px; line-height: 1.25; }
   html:not(#_) body .nl-presell-go { grid-column: 2; grid-row: 1 / 3; margin: 0; width: 84px; min-height: 48px; padding: 6px 8px; justify-content: center; text-align: center; white-space: normal; font-size: 15px; line-height: 1.15; }
 }
+/* 2026-12-23 PROUD PARTNERS ON PHONES (Harrison: "come up with the best way possible to show our partners on the phone since it is much smaller"; he picked "Move them down").
+   Phones: big tap cards after the reviews (home) / above the ask (community), 2 per row. Computers: cards hidden.
+   (Later 12/23: the top bar is back on phones too, as the ticker below; the cards stay as the big tap spot.)
+   Every footer: a small row of white logo tiles. Flat: pine frame, no shadows. Undo: delete this block + the .pcards sections + the footer row. */
+.pcards { display: none; }
 @media (max-width: 767px) {
-  html:not(#_) .partners:not(.roll) .partners-in, html:not(#_) .partners.roll .partners-in { flex-wrap: nowrap; justify-content: center; gap: 10px; min-height: 0; padding: 3px 10px 4px; }
-  html:not(#_) .partners.roll .partners-in { justify-content: flex-start; padding-right: 0; }
-  html:not(#_) .partners .partners-lbl { flex: none; width: min-content; margin: 0; padding: 0 2px 2px 0; font-size: 14px; line-height: 1.05; text-align: center; }
-  html:not(#_) .partners:not(.roll) .partners-win { flex: 1 1 auto; min-width: 0; max-width: 380px; }
-  html:not(#_) .partners:not(.roll) .partners-track { gap: 6px; justify-content: center; }
-  html:not(#_) .partners:not(.roll) .partners-track li { flex: 1 1 0; min-width: 76px; max-width: 120px; }
-  html:not(#_) .partners:not(.roll) .partners-track a { display: flex; width: 100%; }
-  html:not(#_) .partners:not(.roll) .partners-track img.partner-tile { width: 100%; height: 38px; padding: 3px 5px; box-sizing: border-box; }
-  html:not(#_) .partners.roll .partners-track img.partner-tile { width: 100px; height: 34px; padding: 3px 6px; box-sizing: border-box; }
-  html:not(#_) .partners-track a { min-height: 44px; }
-  html:not(#_) .partners-track li { display: flex; align-items: center; }
+  .pcards { display: block; background: var(--jersey-blue, #a7cbe0); color: var(--pine, #1d4a22); border-top: 3px solid var(--pine, #1d4a22); border-bottom: 3px solid var(--pine, #1d4a22); padding: 22px 0 20px; }
+  .pcards .wrap { padding: 0 16px; }
+  .pcards-h { margin: 0 0 14px; text-align: center; }
+  .pcards-lead { display: block; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 600; font-size: 18px; line-height: 1.3; margin-bottom: 4px; }
+  .pcards-lbl { display: block; font-family: 'Alfa Slab One', serif; font-weight: 400; font-style: italic; font-synthesis: style; font-size: 26px; line-height: 1.05; text-transform: uppercase; color: #fff; -webkit-text-stroke: .1em var(--pine, #1d4a22); paint-order: stroke fill; text-shadow: .05em .06em 0 var(--forest, #307537); }
+  .pcards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .pcards-grid li { display: flex; }
+  .pc-card { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 10px; background: #fff; border: 2px solid var(--pine, #1d4a22); border-radius: 14px; color: var(--pine, #1d4a22); text-decoration: none; text-align: center; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
+  .pc-card:active { transform: scale(.98); }
+  .pc-card:focus-visible { outline: 3px solid var(--pine, #1d4a22); outline-offset: 3px; }
+  .pc-card img { height: 48px; width: auto; max-width: 100%; object-fit: contain; display: block; }
+  .pc-line { flex: 1; display: flex; align-items: center; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 600; font-size: 16px; line-height: 1.25; }
+  .pc-go { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 700; font-size: 14px; color: var(--forest, #307537); }
+  .pcards-join { margin: 14px 0 0; text-align: center; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 500; font-size: 16px; }
+  .pcards-join a { white-space: nowrap; color: var(--pine, #1d4a22); font-weight: 700; text-decoration: none; text-shadow: 0 0 6px rgba(255,255,255,.9); }
 }
+.foot-partners { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 var(--s8, 32px); padding: 0 0 var(--s8, 32px); border-bottom: 1px solid var(--line-dark, rgba(255,255,255,.18)); }
+/* 2026-12-23: footer bottom on computers: the long town line (auto column) squeezed "Richfield, Ohio, crew starts at 6:30" into a thin column. Record + hours on one row, towns and legal on their own rows. */
+@media (min-width: 900px) { footer.site .foot { grid-template-columns: auto 1fr; } footer.site .foot .towns, footer.site .foot .legal, footer.site .foot .app-get { grid-column: 1 / -1; } }
+.fp-lbl { margin: 0; font-family: var(--font-body, Barlow, Arial, sans-serif); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--jersey-blue, #a7cbe0); }
+.fp-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fp-list a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; background: #fff; border-radius: 10px; }
+.fp-list a:focus-visible { outline: 3px solid var(--lime, #66b84a); outline-offset: 3px; }
+.fp-list img { height: 30px; width: auto; display: block; }
+@media (max-width: 767px) { .foot-partners { flex-direction: column; } .fp-list { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 340px; } .fp-list img { max-width: 100%; object-fit: contain; } }
+
+/* 2026-12-23 PROUD PARTNERS TOP BAR, ONE SYSTEM (Harrison: "come up with 3 ideas that would be more converting at the top bar... when we continue to add more,
+   it continues to be the same... prove that you're able to handle the amount of partners added and still displayed all of them on the phone and computer").
+   He took Claude's pick: Option A ticker (pine band, lime tab) + Option B's number ("4 PROUD PARTNERS"). Phones and computers, home + community.
+   This ONE block replaces the 6 stacked partner rounds of 12/1 to 12/22 (old .partners classes are gone). Markup is written by sync-partners.ps1
+   from _partials/partners.csv; never hand-edit the bar, the cards or the footer row. Every tile = same size; the bar is the same height at any count.
+   It sits still and centered when every logo fits, rolls when they don't, always at 40 px a second (set in the script), so 4 or 40 roll at the same pace.
+   Lab with a count switch: /partner-lab/?n=12 (localhost only). Undo: delete this block and restore the bar from the scratchpad backup. */
+.pbar { display: flex; align-items: stretch; background: var(--pine, #1d4a22); overflow: hidden; --tw: 100px; --th: 36px; --gap: 10px; }
+.pbar-tab { flex: none; display: flex; align-items: center; gap: 6px; margin: 0; padding: 0 18px 0 12px; background: var(--lime, #66b84a); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  font-family: 'Alfa Slab One', serif; font-weight: 400; font-style: italic; font-synthesis: style; text-transform: uppercase; line-height: 1;
+  color: #fff; -webkit-text-stroke: .1em var(--pine, #1d4a22); paint-order: stroke fill; text-shadow: .05em .06em 0 var(--forest, #307537); }
+.pbar-num { font-size: 30px; padding-bottom: 2px; }
+.pbar-lbl { font-size: 14px; line-height: 1.02; padding-bottom: 2px; }
+.pbar-win { flex: 1; min-width: 0; display: flex; align-items: center; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+.pbar-track { display: flex; align-items: center; gap: var(--gap); width: max-content; margin: 0; padding: 0 var(--gap) 0 0; list-style: none; }
+.pbar.roll .pbar-track { animation: pbar-roll var(--t, 30s) linear infinite; }
+.pbar-track a { display: flex; align-items: center; padding: 4px 0; text-decoration: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pbar-tile { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--tw); height: var(--th); padding: 4px 8px; background: #fff; border-radius: 10px; transition: filter .25s; }
+.pbar-tile img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.pbar-track a:focus-visible { outline: none; }
+.pbar-track a:focus-visible .pbar-tile { outline: 3px solid var(--lime, #66b84a); outline-offset: 2px; }
+@media (hover: hover) { .pbar-track a:hover .pbar-tile { filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); } .pbar:hover .pbar-track { animation-play-state: paused; } }
+.pbar.hold .pbar-track, .pbar:focus-within .pbar-track { animation-play-state: paused; }
+.pbar.still .pbar-win { justify-content: center; -webkit-mask-image: none; mask-image: none; }
+.pbar.still .pbar-track { animation: none; padding: 0 16px; }
+@keyframes pbar-roll { to { transform: translateX(-50%); } }
+@media (min-width: 768px) { .pbar { --tw: 140px; --th: 44px; --gap: 14px; } .pbar-tab { gap: 10px; padding: 0 28px 0 24px; } .pbar-num { font-size: 38px; } .pbar-lbl { font-size: 18px; } .pbar-track a { padding: 7px 0; } }
+@media (prefers-reduced-motion: reduce) { .pbar-win { overflow-x: auto; } .pbar-track { animation: none; } }
