@@ -59,6 +59,11 @@ window.GNG_REVIEWS = [
   ["Jay C.", "Hired them from a door to door flyer for a spring clean up and monthly mowing services. They have done a nice job and listen to feedback regarding customer preferences well."],
   ["Brady H.", "Gave my house a total MAKE OVER!!! They even charged me less than expecting and they were so approachable, I would TOTALLY recommend!!!!"]
 ];
+// TIES (2026-12-23, Harrison: "Brandon W. is Baron's dad"): a reviewer tied to the crew shows the tie in place of "Google review",
+// on the home cards and the big view (FTC: the tie must be shown with the review). Line OK'd by Harrison 12/23.
+window.GNG_REVIEW_TIES = {
+  "Brandon W.": "Baron's dad. Baron works with us."
+};
 // THE SHORT VERSION (2026-10-07, Harrison: "click on it and it enlarges it... highlights the main points... gets to the point fast").
 // name: [lines to highlight (exact words from the review), short points shown on top (draft, Harrison OKs)]
 window.GNG_REVIEW_POINTS = {
@@ -133,7 +138,7 @@ window.GNG_REVIEW_POINTS = {
     dlg.setAttribute('aria-labelledby', 'rvz-name');
     dlg.innerHTML = `<article class="rvz-card">
         <button class="rvz-x" type="button" aria-label="Close the review">${ARROW('M6 6l12 12M18 6L6 18')}</button>
-        <header><span class="rvz-av" aria-hidden="true"></span><span class="rvz-who"><b id="rvz-name"></b><span>Google review</span></span>${G}</header>
+        <header><span class="rvz-av" aria-hidden="true"></span><span class="rvz-who"><b id="rvz-name"></b><span class="rvz-kind">Google review</span></span>${G}</header>
         <div class="rvz-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <div class="rvz-short"><p class="rvz-tag draft">The short version</p><ul class="rvz-pts"></ul></div>
         <blockquote class="rvz-text"></blockquote>
@@ -167,6 +172,7 @@ window.GNG_REVIEW_POINTS = {
   const fill = (name, text, i) => {
     const [lines, points] = PTS[name] || [[], []];
     dlg.querySelector('#rvz-name').textContent = name;
+    dlg.querySelector('.rvz-kind').textContent = (window.GNG_REVIEW_TIES || {})[name] || 'Google review';
     const av = dlg.querySelector('.rvz-av');
     av.textContent = name[0];
     av.style.background = COLORS[(i < 0 ? 0 : i) % COLORS.length];

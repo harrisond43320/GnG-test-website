@@ -1526,12 +1526,14 @@
     /* 2026-12-02 VIDEO REVIEWS (Harrison: "show it on the page right by the review section, both... next to each other... that same setup").
        Two customer videos built like the Google review cards: white card, ink frame, hard shadow, a slight tilt that straightens on hover and while playing.
        The video file only loads on a tap (no cost to page speed). Captions are burned into the videos. Phones: still side by side, the video opens full screen. */
-    .rv-vids { display: grid; grid-template-columns: repeat(3, minmax(0, 280px)); justify-content: center; gap: var(--s8); margin-top: var(--s12); }
+    .rv-vids { display: grid; grid-template-columns: repeat(4, minmax(0, 260px)); justify-content: center; gap: var(--s8); margin-top: var(--s12); }
     .vrev { --tilt: -1.5deg; margin: 0; padding: var(--s4); background: #fff; color: #202124; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 7px 7px 0 var(--ink); transform: rotate(var(--tilt)); transition: transform .5s var(--spring); }
     .vrev:nth-child(even) { --tilt: 1.5deg; }
     .vrev.reveal { transform: translateY(16px) rotate(var(--tilt)); transition: opacity .5s var(--ease-out), transform .6s var(--spring); }
     .vrev.reveal.in { transform: rotate(var(--tilt)); }
     .vrev.reveal.in:hover, .vrev.reveal.in.playing { transform: rotate(0); }
+    .vrev { display: flex; flex-direction: column; } /* 2026-12-23: frames sit level even when one caption wraps to 2 lines (Brandon) */
+    .vrev-frame { margin-top: auto; }
     .vrev figcaption { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
     .vrev .av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: #fff; font-weight: 700; font-size: 18px; }
     .vrev .who { display: grid; min-width: 0; line-height: 1.25; }
@@ -2185,6 +2187,15 @@
               <button class="vid-play" type="button" aria-label="Play Clay T.'s video review, 28 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             </div>
           </figure>
+          <!-- 2026-12-23 (Harrison: "testimonial ASAP. Add that."): Brandon, Bath, aeration customer. He is Baron's dad and Baron works for G'N'G, so the card SAYS so (FTC: a tie to the company must be shown next to the review). Line OK'd by Harrison 12/23. First name only. Cut A from Knoledge Work studio edits 2026-12-23, captions burned in. Raw: library\video\2026-12-23-review-bath-raw.mp4. -->
+          <figure class="vrev reveal" data-video="video/review-brandon.mp4" data-who="Brandon">
+            <figcaption><span class="av" aria-hidden="true">B</span><span class="who"><b>Brandon</b><span>Baron's dad. Baron works with us.</span></span></figcaption>
+            <div class="vrev-frame">
+              <img src="video/review-brandon.jpg" width="540" height="960" alt="Brandon, a Grass n Gardens Landscaping aeration customer from Bath, talking on his back porch" loading="lazy" decoding="async" />
+              <span class="vrev-len">0:47</span>
+              <button class="vid-play" type="button" aria-label="Play Brandon's video review, 47 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            </div>
+          </figure>
         </div>
         <!-- 2026-12-12 (Harrison: "have the reviews scroll right to left how we had previously instead of keep scrolling down"): the 3 still cards (1,500px tall on a phone) are out.
              One row slides right to left (the REVIEW ROWS script below, data-dir -1), full width. Swipe or drag it; a mouse over it holds it still; tap a card for the whole review (REVIEW ZOOM in reviews.js).
@@ -2565,7 +2576,7 @@
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const card = ([n, q], i) => `<article class="gshot">
         <header><span class="av" style="background:${colors[i % colors.length]}" aria-hidden="true">${n[0]}</span>
-          <span class="who"><b>${esc(n)}</b><span>Google review</span></span>${glogo}</header>
+          <span class="who"><b>${esc(n)}</b><span>${esc((window.GNG_REVIEW_TIES || {})[n] || 'Google review')}</span></span>${glogo}</header>
         <div class="rate" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p>${esc(q)}</p>
       </article>`;
