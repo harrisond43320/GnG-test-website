@@ -812,3 +812,9 @@
 
 /* 2026-10-22: 320px phones: long slab words in section headings ("IN BRECKSVILLE.") ran 12px past the screen. */
 @media (max-width: 340px) { .sec-h b { font-size: 32px; } }
+
+/* 2026-12-22: one-line pointer to partner Bear's hardscape page (mulch-beds, yard-design). Calm: soft glow, no underline. */
+.bear-hint { margin: 26px 0 0; text-align: center; font-size: 17px; line-height: 1.45; }
+.bear-hint a { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; padding: 10px 16px; border-radius: 12px; color: inherit; text-decoration: none; transition: background .2s, box-shadow .2s; }
+.bear-hint a b { color: #9bdc80; }
+.bear-hint a:hover, .bear-hint a:focus-visible { background: rgba(102,184,74,.12); box-shadow: 0 0 0 6px rgba(102,184,74,.10); }
