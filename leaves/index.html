@@ -109,12 +109,10 @@
               <a href="../bush-trimming/"><span>Bush trimming<small class="draft">Every bush shaped, every clipping picked up</small></span></a>
               <a href="../yard-design/"><span>Planting and bed refresh<small>The right plant in the right spot</small></span></a>
               <a href="../aeration-fertilizer/"><span>Aeration and fertilizer<small>Try the screwdriver test</small></span></a>
-              <!-- 2026-10-15: Soil Check page (noindex, so it is only reachable from links like this one and Harrison's texts) -->
-              <a href="../soil-check/?src=menu"><span>Soil Check<small>Free, takes 20 seconds</small></span></a>
               <a href="../hoa-commercial/"><span>HOA and commercial<small>Common areas and business properties</small></span></a>
-              <!-- 2026-12-10: the yard plan builder replaces the Build your year link (your-year page stays up, just not in the menu) -->
-              <a href="../free-yard-plan/"><span>Build your yard plan<small>Your whole year in about a minute</small></span></a>
-              <a class="sub-all" href="../#services">See every service</a>
+              <!-- 2026-12-22 (Harrison: "services only... we can add hardscaping in there, and then hardscaping as Bear landscaping"):
+                   Soil Check, Build your yard plan and See every service came out of this list (pages stay up). Hardscaping = our partner Bear's page. -->
+              <a href="../hardscaping/"><span>Hardscaping<small>By our partner Bear Landscaping</small></span></a>
             </div>
           </li>
           <li><a href="../why-gng/">Why G'N'G</a></li>
@@ -165,11 +163,13 @@
       <a href="../aeration-fertilizer/" data-chip="aeration"><i><img src="../img/rail/chip-aeration.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></i><span>Aeration</span></a>
       <a class="chip-more" href="../yard-design/" data-chip="planting"><i><img src="../img/rail/chip-planting.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M12 16v5M7 21h10"/></svg></i><span>Planting</span></a>
       <a class="chip-more" href="../hoa-commercial/" data-chip="hoa"><i><img src="../img/rail/chip-hoa.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg></i><span>HOA</span></a>
-      <a class="chip-all" href="../#services" data-chip="all"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></i><span>All 8</span></a>
+      <!-- 2026-12-22: Hardscape (our partner Bear) in the last spot. Phones see it under "All", tablets see the full row. -->
+      <a class="chip-more" href="../hardscaping/" data-chip="hardscape"><i><img src="../img/rail/chip-hardscape.jpg" width="48" height="48" alt="" decoding="async" fetchpriority="low" /><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="5"/><rect x="13" y="4" width="8" height="5"/><rect x="3" y="11" width="5" height="4"/><rect x="10" y="11" width="11" height="4"/><rect x="3" y="17" width="8" height="4"/><rect x="13" y="17" width="8" height="4"/></svg></i><span>Hardscape</span></a>
+      <a class="chip-all" href="../#services" data-chip="all"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></i><span>All</span></a>
     </nav></div>
     <!-- 2026-12-12 (Harrison: "you go to all 8 and you go back home, which has no effect"): on phones "All 8" opens the row into 2 rows (all 8 + Close) instead of jumping to the home row, which phones never show. Tablets show all 8 already; computers keep the link. -->
     <script>(() => { const all = document.querySelector('.svc-chips .chip-all'); if (!all) return; const mq = matchMedia('(max-width: 767px)'), r = document.documentElement, lbl = all.querySelector('span');
-      const set = on => { r.classList.toggle('chips-open', on); all.setAttribute('aria-expanded', on ? 'true' : 'false'); lbl.textContent = on ? 'Close' : 'All 8'; };
+      const set = on => { r.classList.toggle('chips-open', on); all.setAttribute('aria-expanded', on ? 'true' : 'false'); lbl.textContent = on ? 'Close' : 'All'; };
       all.setAttribute('aria-expanded', 'false');
       all.addEventListener('click', e => { if (!mq.matches) return; e.preventDefault(); set(!r.classList.contains('chips-open')); });
       document.addEventListener('click', e => { if (r.classList.contains('chips-open') && !e.target.closest('.svc-chips')) set(false); });

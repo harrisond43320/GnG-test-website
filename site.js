@@ -148,10 +148,13 @@
 
   // 2026-11-14: taps on the service chips under the header (proof the chip row gets used; compare by chip in GA4)
   document.addEventListener('click', e => { const c = e.target.closest('.svc-chips a'); if (c) track('chip_tap', { chip: c.dataset.chip }); });
+  // 2026-12-22: partner buttons (Bear on /hardscaping/) count on their own, never as our calls. partner_tap = partner + act (call/visit) + spot on the page.
+  // This is the proof count for the partner subscription talk (Harrison: "Every tap gets counted, yes, so KPIs are tracked").
+  document.addEventListener('click', e => { const p = e.target.closest('a[data-partner]'); if (p) track('partner_tap', { partner: p.dataset.partner, act: p.dataset.act || '', spot: p.dataset.spot || '' }); });
   // Calls, texts and emails count as leads
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
-    if (!a) return;
+    if (!a || a.hasAttribute('data-partner')) return;
     const kind = a.href.startsWith('tel:') ? 'click_to_call' : a.href.startsWith('sms:') ? 'click_to_text' : 'click_email';
     track(kind, { link_text: a.textContent.trim().slice(0, 40) });
   });
