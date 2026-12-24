@@ -1548,10 +1548,18 @@
     .vrev .vid-play:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--pine); }
     .vrev .vid-play:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
     .rv-vids + .rv-three { margin-top: var(--s12); }
+    /* 2026-12-23 evening: a wide (16:9) video gets its own full-width row under the tall cards; contain = never cropped */
+    .rv-vids:has(.vrev.wide) { grid-template-columns: repeat(3, minmax(0, 260px)); }
+    .rv-vids .vrev.wide { grid-column: 1 / -1; --tilt: -.6deg; }
+    .vrev.wide .vrev-frame { aspect-ratio: 16 / 9; }
+    .vrev.wide .vrev-frame img, .vrev.wide .vrev-frame video { object-fit: contain; }
     @media (max-width: 767px) {
       .rv-vids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s8); }
       /* 3 cards on a phone: the first sits alone on top, centered at one card's width, the other 2 side by side below */
       .rv-vids .vrev:first-child:nth-last-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--s4) / 2); }
+      .rv-vids:has(.vrev.wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rv-vids:has(.vrev.wide) .vrev:first-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--s4) / 2); }
+      .rv-vids .vrev.wide { --tilt: -.5deg; }
       .vrev { --tilt: -1deg; padding: var(--s2); box-shadow: 5px 5px 0 var(--ink); }
       .vrev:nth-child(even) { --tilt: 1deg; }
       .vrev figcaption { margin: 4px 4px var(--s2); }
@@ -2188,12 +2196,13 @@
             </div>
           </figure>
           <!-- 2026-12-23 (Harrison: "testimonial ASAP. Add that."): Brandon, Bath, aeration customer. He is Baron's dad and Baron works for G'N'G, so the card SAYS so (FTC: a tie to the company must be shown next to the review). Line OK'd by Harrison 12/23. First name only. Cut A from Knoledge Work studio edits 2026-12-23, captions burned in. Raw: library\video\2026-12-23-review-bath-raw.mp4. -->
-          <figure class="vrev reveal" data-video="video/review-brandon.mp4" data-who="Brandon">
+          <!-- 2026-12-23 evening (Harrison's yes, relayed from the Knoledge Work chat): swapped cut A (47 s, tall) for the WIDE full version (2:08, shows Harrison + Brandon). No crop, no enlarge: own wide card (.vrev.wide, 16:9) on its own row under the 3 tall cards. Raw: library\video\2026-12-23-review-bath-full-wide-raw.mp4. -->
+          <figure class="vrev wide reveal" data-video="video/review-brandon-full.mp4" data-who="Brandon">
             <figcaption><span class="av" aria-hidden="true">B</span><span class="who"><b>Brandon</b><span>Baron's dad. Baron works with us.</span></span></figcaption>
             <div class="vrev-frame">
-              <img src="video/review-brandon.jpg" width="540" height="960" alt="Brandon, a Grass n Gardens Landscaping aeration customer from Bath, talking on his back porch" loading="lazy" decoding="async" />
-              <span class="vrev-len">0:47</span>
-              <button class="vid-play" type="button" aria-label="Play Brandon's video review, 47 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+              <img src="video/review-brandon-full.jpg" width="1280" height="720" alt="Brandon, a Grass n Gardens Landscaping aeration customer from Bath, talking with Harrison on his back porch" loading="lazy" decoding="async" />
+              <span class="vrev-len">2:08</span>
+              <button class="vid-play" type="button" aria-label="Play Brandon's video review, 2 minutes 8 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             </div>
           </figure>
         </div>
